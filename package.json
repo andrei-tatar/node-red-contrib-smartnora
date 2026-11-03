@@ -21,7 +21,7 @@
     "node": ">=20"
   },
   "dependencies": {
-    "@andrei-tatar/nora-firebase-common": "^1.14.0",
+    "@andrei-tatar/nora-firebase-common": "^1.14.1",
     "cbor": "^10.0.12",
     "firebase": "^12.13.0",
     "rxjs": "^7.8.2",
@@ -33,7 +33,7 @@
     "eslint": "^10.3.0",
     "jest": "^30.4.2",
     "ts-jest": "^29.4.9",
-    "tsx": "^4.21.0",
+    "tsx": "^4.23.15",
     "typescript": "^6.0.3",
     "typescript-eslint": "^8.59.3"
   },
