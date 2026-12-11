@@ -1,0 +1,109 @@
+[
+    {
+        "tag": "sample-1",
+        "title": "Title",
+        "body": "Body Message",
+        "name": "",
+        "topic": "",
+        "actions": [
+            {
+                "p": "OK",
+                "v": "ok",
+                "vt": "str"
+            },
+            {
+                "p": "Cancel",
+                "v": "cancel",
+                "vt": "str"
+            }
+        ],
+        "closeNotification": false,
+        "id": "6c03ee543555d3c7",
+        "type": "noraf-notify",
+        "icon": "",
+        "nora": "6c03ee54cfg00000",
+        "x": 910,
+        "y": 220,
+        "wires": [
+            [
+                "6c03ee549713e86c"
+            ]
+        ]
+    },
+    {
+        "id": "6c03ee54a7f33a5d",
+        "type": "inject",
+        "name": "Override the body",
+        "props": [
+            {
+                "p": "payload"
+            }
+        ],
+        "repeat": "",
+        "crontab": "",
+        "once": false,
+        "onceDelay": 0.1,
+        "topic": "",
+        "payload": "{\"body\":\"This will override the body\"}",
+        "payloadType": "json",
+        "x": 710,
+        "y": 240,
+        "wires": [
+            [
+                "6c03ee543555d3c7"
+            ]
+        ]
+    },
+    {
+        "id": "6c03ee54cefbe8de",
+        "type": "inject",
+        "name": "Send",
+        "props": [
+            {
+                "p": "payload"
+            }
+        ],
+        "repeat": "",
+        "crontab": "",
+        "once": false,
+        "onceDelay": 0.1,
+        "topic": "",
+        "payload": "",
+        "payloadType": "date",
+        "x": 670,
+        "y": 200,
+        "wires": [
+            [
+                "6c03ee543555d3c7"
+            ]
+        ]
+    },
+    {
+        "id": "6c03ee549713e86c",
+        "type": "debug",
+        "name": "",
+        "active": true,
+        "tosidebar": true,
+        "console": false,
+        "tostatus": false,
+        "complete": "false",
+        "statusVal": "",
+        "statusType": "auto",
+        "x": 1100,
+        "y": 220,
+        "wires": []
+    },
+    {
+        "id": "6c03ee54cfg00000",
+        "type": "noraf-config",
+        "name": "nora config",
+        "group": "",
+        "twofactor": "off",
+        "twofactorpin": "",
+        "localexecution": true,
+        "structure": "",
+        "storeStateInContext": false,
+        "disableValidationErrors": false,
+        "sendDeviceNameAndLocation": false
+    }
+]

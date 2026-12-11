@@ -1,0 +1,184 @@
+[
+    {
+        "devicename": "Light",
+        "lightcolor": false,
+        "brightnesscontrol": true,
+        "commandonlycolor": false,
+        "turnonwhenbrightnesschanges": true,
+        "passthru": false,
+        "errorifstateunchaged": false,
+        "statepayload": false,
+        "brightnessoverride": "75",
+        "roomhint": "",
+        "name": "",
+        "colortype": "rgb",
+        "topic": "",
+        "onvalue": "true",
+        "onvalueType": "bool",
+        "offvalue": "false",
+        "offvalueType": "bool",
+        "temperaturemin": "2700",
+        "temperaturemax": "5500",
+        "twofactor": "off",
+        "twofactorpin": "",
+        "filter": false,
+        "id": "a396d4040ba0c0f1",
+        "type": "noraf-light",
+        "nora": "a396d404cfg00000",
+        "x": 840,
+        "y": 280,
+        "wires": [
+            [
+                "a396d40426218e61"
+            ]
+        ]
+    },
+    {
+        "id": "a396d4041af1dfe0",
+        "type": "inject",
+        "name": "",
+        "props": [
+            {
+                "p": "payload"
+            }
+        ],
+        "repeat": "",
+        "crontab": "",
+        "once": false,
+        "onceDelay": 0.1,
+        "topic": "",
+        "payload": "0",
+        "payloadType": "num",
+        "x": 670,
+        "y": 180,
+        "wires": [
+            [
+                "a396d4040ba0c0f1"
+            ]
+        ]
+    },
+    {
+        "id": "a396d404f119b992",
+        "type": "inject",
+        "name": "Offline",
+        "props": [
+            {
+                "p": "payload"
+            }
+        ],
+        "repeat": "",
+        "crontab": "",
+        "once": false,
+        "onceDelay": 0.1,
+        "topic": "",
+        "payload": "{\"online\":false}",
+        "payloadType": "json",
+        "x": 670,
+        "y": 300,
+        "wires": [
+            [
+                "a396d4040ba0c0f1"
+            ]
+        ]
+    },
+    {
+        "id": "a396d40483efaf19",
+        "type": "inject",
+        "name": "Online",
+        "props": [
+            {
+                "p": "payload"
+            }
+        ],
+        "repeat": "",
+        "crontab": "",
+        "once": false,
+        "onceDelay": 0.1,
+        "topic": "",
+        "payload": "{\"online\":true}",
+        "payloadType": "json",
+        "x": 670,
+        "y": 340,
+        "wires": [
+            [
+                "a396d4040ba0c0f1"
+            ]
+        ]
+    },
+    {
+        "id": "a396d40426218e61",
+        "type": "debug",
+        "name": "",
+        "active": true,
+        "tosidebar": true,
+        "console": false,
+        "tostatus": false,
+        "complete": "false",
+        "statusVal": "",
+        "statusType": "auto",
+        "x": 1020,
+        "y": 280,
+        "wires": []
+    },
+    {
+        "id": "a396d4041b7b07b6",
+        "type": "inject",
+        "name": "",
+        "props": [
+            {
+                "p": "payload"
+            }
+        ],
+        "repeat": "",
+        "crontab": "",
+        "once": false,
+        "onceDelay": 0.1,
+        "topic": "",
+        "payload": "50",
+        "payloadType": "num",
+        "x": 670,
+        "y": 220,
+        "wires": [
+            [
+                "a396d4040ba0c0f1"
+            ]
+        ]
+    },
+    {
+        "id": "a396d404f773a06f",
+        "type": "inject",
+        "name": "",
+        "props": [
+            {
+                "p": "payload"
+            }
+        ],
+        "repeat": "",
+        "crontab": "",
+        "once": false,
+        "onceDelay": 0.1,
+        "topic": "",
+        "payload": "100",
+        "payloadType": "num",
+        "x": 670,
+        "y": 260,
+        "wires": [
+            [
+                "a396d4040ba0c0f1"
+            ]
+        ]
+    },
+    {
+        "id": "a396d404cfg00000",
+        "type": "noraf-config",
+        "name": "nora config",
+        "group": "",
+        "twofactor": "off",
+        "twofactorpin": "",
+        "localexecution": true,
+        "structure": "",
+        "storeStateInContext": false,
+        "disableValidationErrors": false,
+        "sendDeviceNameAndLocation": false
+    }
+]

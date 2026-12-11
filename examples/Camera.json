@@ -1,0 +1,88 @@
+[
+    {
+        "id": "4da9c9af0b7e2cb1",
+        "type": "inject",
+        "name": "Online",
+        "props": [
+            {
+                "p": "payload"
+            }
+        ],
+        "repeat": "",
+        "crontab": "",
+        "once": false,
+        "onceDelay": 0.1,
+        "topic": "",
+        "payload": "{\"online\":true}",
+        "payloadType": "json",
+        "x": 150,
+        "y": 40,
+        "wires": [
+            [
+                "4da9c9afe91bcbc0"
+            ]
+        ]
+    },
+    {
+        "id": "4da9c9af51be58d8",
+        "type": "inject",
+        "name": "Offline",
+        "props": [
+            {
+                "p": "payload"
+            }
+        ],
+        "repeat": "",
+        "crontab": "",
+        "once": false,
+        "onceDelay": 0.1,
+        "topic": "",
+        "payload": "{\"online\":false}",
+        "payloadType": "json",
+        "x": 150,
+        "y": 80,
+        "wires": [
+            [
+                "4da9c9afe91bcbc0"
+            ]
+        ]
+    },
+    {
+        "devicename": "Camera",
+        "roomhint": "",
+        "name": "",
+        "passthru": false,
+        "topic": "",
+        "twofactor": "off",
+        "twofactorpin": "",
+        "filter": false,
+        "asyncCmd": false,
+        "outputs": 0,
+        "cameraStreamNeedAuthToken": false,
+        "protocols": [
+            {
+                "cameraStreamProtocol": "hls",
+                "cameraStreamAccessUrl": "https://example.com/camera/stream.m3u8"
+            }
+        ],
+        "id": "4da9c9afe91bcbc0",
+        "type": "noraf-camera",
+        "x": 380,
+        "y": 80,
+        "wires": [],
+        "nora": "4da9c9afcfg00000"
+    },
+    {
+        "id": "4da9c9afcfg00000",
+        "type": "noraf-config",
+        "name": "nora config",
+        "group": "",
+        "twofactor": "off",
+        "twofactorpin": "",
+        "localexecution": true,
+        "structure": "",
+        "storeStateInContext": false,
+        "disableValidationErrors": false,
+        "sendDeviceNameAndLocation": false
+    }
+]

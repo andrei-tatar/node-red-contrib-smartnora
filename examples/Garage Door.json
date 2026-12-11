@@ -1,0 +1,151 @@
+[
+    {
+        "id": "3a27204ae56d7a8a",
+        "type": "debug",
+        "name": "",
+        "active": true,
+        "tosidebar": true,
+        "console": false,
+        "tostatus": false,
+        "complete": "false",
+        "statusVal": "",
+        "statusType": "auto",
+        "x": 1070,
+        "y": 240,
+        "wires": []
+    },
+    {
+        "devicename": "Garage Door",
+        "roomhint": "",
+        "name": "",
+        "passthru": false,
+        "errorifstateunchaged": false,
+        "topic": "",
+        "openvalue": "true",
+        "openvalueType": "bool",
+        "closevalue": "false",
+        "closevalueType": "bool",
+        "twofactor": "pin",
+        "twofactorpin": "1234",
+        "filter": false,
+        "id": "3a27204ab387dfed",
+        "type": "noraf-garage",
+        "nora": "3a27204acfg00000",
+        "x": 890,
+        "y": 240,
+        "wires": [
+            [
+                "3a27204ae56d7a8a"
+            ]
+        ]
+    },
+    {
+        "id": "3a27204a0424b535",
+        "type": "inject",
+        "name": "Open",
+        "props": [
+            {
+                "p": "payload"
+            }
+        ],
+        "repeat": "",
+        "crontab": "",
+        "once": false,
+        "onceDelay": 0.1,
+        "topic": "",
+        "payload": "true",
+        "payloadType": "bool",
+        "x": 690,
+        "y": 180,
+        "wires": [
+            [
+                "3a27204ab387dfed"
+            ]
+        ]
+    },
+    {
+        "id": "3a27204a6ee095ef",
+        "type": "inject",
+        "name": "Close",
+        "props": [
+            {
+                "p": "payload"
+            }
+        ],
+        "repeat": "",
+        "crontab": "",
+        "once": false,
+        "onceDelay": 0.1,
+        "topic": "",
+        "payload": "false",
+        "payloadType": "bool",
+        "x": 690,
+        "y": 220,
+        "wires": [
+            [
+                "3a27204ab387dfed"
+            ]
+        ]
+    },
+    {
+        "id": "3a27204a7773e2d5",
+        "type": "inject",
+        "name": "Offline",
+        "props": [
+            {
+                "p": "payload"
+            }
+        ],
+        "repeat": "",
+        "crontab": "",
+        "once": false,
+        "onceDelay": 0.1,
+        "topic": "",
+        "payload": "{\"online\":false}",
+        "payloadType": "json",
+        "x": 690,
+        "y": 260,
+        "wires": [
+            [
+                "3a27204ab387dfed"
+            ]
+        ]
+    },
+    {
+        "id": "3a27204a9a337f5d",
+        "type": "inject",
+        "name": "Online",
+        "props": [
+            {
+                "p": "payload"
+            }
+        ],
+        "repeat": "",
+        "crontab": "",
+        "once": false,
+        "onceDelay": 0.1,
+        "topic": "",
+        "payload": "{\"online\":true}",
+        "payloadType": "json",
+        "x": 690,
+        "y": 300,
+        "wires": [
+            [
+                "3a27204ab387dfed"
+            ]
+        ]
+    },
+    {
+        "id": "3a27204acfg00000",
+        "type": "noraf-config",
+        "name": "nora config",
+        "group": "",
+        "twofactor": "off",
+        "twofactorpin": "",
+        "localexecution": true,
+        "structure": "",
+        "storeStateInContext": false,
+        "disableValidationErrors": false,
+        "sendDeviceNameAndLocation": false
+    }
+]

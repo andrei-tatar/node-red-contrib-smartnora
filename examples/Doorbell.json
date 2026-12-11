@@ -1,22 +1,20 @@
 [
     {
-        "id": "bbbdecb1cda7db5e",
-        "type": "noraf-doorbell",
-        "z": "244894166ed790d5",
         "devicename": "Doorbell",
         "roomhint": "",
         "name": "",
-        "nora": "c38ae3d9.b9765",
         "topic": "",
         "filter": false,
+        "id": "93b67a014a3f4cec",
+        "type": "noraf-doorbell",
+        "nora": "93b67a01cfg00000",
         "x": 880,
         "y": 480,
         "wires": []
     },
     {
-        "id": "7dc0804a1cdeba54",
+        "id": "93b67a016368c728",
         "type": "inject",
-        "z": "244894166ed790d5",
         "name": "\"Alice\" is at the doorbell",
         "props": [
             {
@@ -34,14 +32,13 @@
         "y": 440,
         "wires": [
             [
-                "bbbdecb1cda7db5e"
+                "93b67a014a3f4cec"
             ]
         ]
     },
     {
-        "id": "1b08bca9fd2551e9",
+        "id": "93b67a01a59aba2d",
         "type": "inject",
-        "z": "244894166ed790d5",
         "name": "someone's at the doorbell (unclassified)",
         "props": [
             {
@@ -59,14 +56,13 @@
         "y": 520,
         "wires": [
             [
-                "bbbdecb1cda7db5e"
+                "93b67a014a3f4cec"
             ]
         ]
     },
     {
-        "id": "71629549d9fd9dc9",
+        "id": "93b67a016cbe3280",
         "type": "inject",
-        "z": "244894166ed790d5",
         "name": "someone you know is at the doorbell",
         "props": [
             {
@@ -84,14 +80,13 @@
         "y": 480,
         "wires": [
             [
-                "bbbdecb1cda7db5e"
+                "93b67a014a3f4cec"
             ]
         ]
     },
     {
-        "id": "aeeedb84a9e88d39",
+        "id": "93b67a01e99e06ba",
         "type": "inject",
-        "z": "244894166ed790d5",
         "name": "someone's at the doorbell (unfamiliar)",
         "props": [
             {
@@ -109,20 +104,21 @@
         "y": 560,
         "wires": [
             [
-                "bbbdecb1cda7db5e"
+                "93b67a014a3f4cec"
             ]
         ]
     },
     {
-        "id": "c38ae3d9.b9765",
+        "id": "93b67a01cfg00000",
         "type": "noraf-config",
-        "name": "Firebase [test group]",
-        "group": "test",
+        "name": "nora config",
+        "group": "",
         "twofactor": "off",
         "twofactorpin": "",
         "localexecution": true,
         "structure": "",
-        "storeStateInContext": true,
-        "disableValidationErrors": false
+        "storeStateInContext": false,
+        "disableValidationErrors": false,
+        "sendDeviceNameAndLocation": false
     }
 ]

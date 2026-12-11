@@ -1,0 +1,205 @@
+[
+    {
+        "devicename": "Blinds",
+        "roomhint": "",
+        "name": "",
+        "directions": "LEFT,RIGHT",
+        "openclosetype": "BLINDS",
+        "passthru": false,
+        "errorifstateunchaged": false,
+        "discrete": false,
+        "lockunlock": false,
+        "commandonly": false,
+        "queryonly": false,
+        "topic": "",
+        "openvalue": "true",
+        "openvalueType": "bool",
+        "closevalue": "false",
+        "closevalueType": "bool",
+        "twofactor": "off",
+        "twofactorpin": "",
+        "filter": false,
+        "id": "6100b1f69c6c9066",
+        "type": "noraf-openclose",
+        "nora": "6100b1f6cfg00000",
+        "x": 870,
+        "y": 240,
+        "wires": [
+            [
+                "6100b1f6abd4e456"
+            ]
+        ]
+    },
+    {
+        "id": "6100b1f6abd4e456",
+        "type": "debug",
+        "name": "",
+        "active": true,
+        "tosidebar": true,
+        "console": false,
+        "tostatus": false,
+        "complete": "false",
+        "statusVal": "",
+        "statusType": "auto",
+        "x": 1090,
+        "y": 240,
+        "wires": []
+    },
+    {
+        "id": "6100b1f6e21695b3",
+        "type": "inject",
+        "name": "Open",
+        "props": [
+            {
+                "p": "payload"
+            }
+        ],
+        "repeat": "",
+        "crontab": "",
+        "once": false,
+        "onceDelay": 0.1,
+        "topic": "",
+        "payload": "{\"open\":100}",
+        "payloadType": "json",
+        "x": 670,
+        "y": 140,
+        "wires": [
+            [
+                "6100b1f69c6c9066"
+            ]
+        ]
+    },
+    {
+        "id": "6100b1f6da7bbb72",
+        "type": "inject",
+        "name": "Close",
+        "props": [
+            {
+                "p": "payload"
+            }
+        ],
+        "repeat": "",
+        "crontab": "",
+        "once": false,
+        "onceDelay": 0.1,
+        "topic": "",
+        "payload": "{\"open\":0}",
+        "payloadType": "json",
+        "x": 670,
+        "y": 180,
+        "wires": [
+            [
+                "6100b1f69c6c9066"
+            ]
+        ]
+    },
+    {
+        "id": "6100b1f603d86d90",
+        "type": "inject",
+        "name": "Offline",
+        "props": [
+            {
+                "p": "payload"
+            }
+        ],
+        "repeat": "",
+        "crontab": "",
+        "once": false,
+        "onceDelay": 0.1,
+        "topic": "",
+        "payload": "{\"online\":false}",
+        "payloadType": "json",
+        "x": 670,
+        "y": 300,
+        "wires": [
+            [
+                "6100b1f69c6c9066"
+            ]
+        ]
+    },
+    {
+        "id": "6100b1f6742fe4e3",
+        "type": "inject",
+        "name": "Online",
+        "props": [
+            {
+                "p": "payload"
+            }
+        ],
+        "repeat": "",
+        "crontab": "",
+        "once": false,
+        "onceDelay": 0.1,
+        "topic": "",
+        "payload": "{\"online\":true}",
+        "payloadType": "json",
+        "x": 670,
+        "y": 340,
+        "wires": [
+            [
+                "6100b1f69c6c9066"
+            ]
+        ]
+    },
+    {
+        "id": "6100b1f6add6991b",
+        "type": "inject",
+        "name": "50%",
+        "props": [
+            {
+                "p": "payload"
+            }
+        ],
+        "repeat": "",
+        "crontab": "",
+        "once": false,
+        "onceDelay": 0.1,
+        "topic": "",
+        "payload": "{\"open\":50}",
+        "payloadType": "json",
+        "x": 670,
+        "y": 220,
+        "wires": [
+            [
+                "6100b1f69c6c9066"
+            ]
+        ]
+    },
+    {
+        "id": "6100b1f6ccf45a28",
+        "type": "inject",
+        "name": "Right 50%",
+        "props": [
+            {
+                "p": "payload"
+            }
+        ],
+        "repeat": "",
+        "crontab": "",
+        "once": false,
+        "onceDelay": 0.1,
+        "topic": "",
+        "payload": "{\"open\":50, \"direction\": \"RIGHT\"}",
+        "payloadType": "json",
+        "x": 680,
+        "y": 260,
+        "wires": [
+            [
+                "6100b1f69c6c9066"
+            ]
+        ]
+    },
+    {
+        "id": "6100b1f6cfg00000",
+        "type": "noraf-config",
+        "name": "nora config",
+        "group": "",
+        "twofactor": "off",
+        "twofactorpin": "",
+        "localexecution": true,
+        "structure": "",
+        "storeStateInContext": false,
+        "disableValidationErrors": false,
+        "sendDeviceNameAndLocation": false
+    }
+]

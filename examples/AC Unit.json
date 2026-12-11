@@ -1,0 +1,124 @@
+[
+    {
+        "id": "8aeee14da8feaca7",
+        "type": "inject",
+        "name": "Cool 22°",
+        "props": [
+            {
+                "p": "payload"
+            }
+        ],
+        "payload": "{\"mode\":\"cool\",\"setpoint\":22}",
+        "payloadType": "json",
+        "x": 150,
+        "y": 80,
+        "wires": [
+            [
+                "8aeee14dd51be0c3"
+            ]
+        ]
+    },
+    {
+        "id": "8aeee14d06623ed0",
+        "type": "inject",
+        "name": "Off",
+        "props": [
+            {
+                "p": "payload"
+            }
+        ],
+        "payload": "{\"mode\":\"off\"}",
+        "payloadType": "json",
+        "x": 150,
+        "y": 120,
+        "wires": [
+            [
+                "8aeee14dd51be0c3"
+            ]
+        ]
+    },
+    {
+        "id": "8aeee14d2af3a1c0",
+        "type": "inject",
+        "name": "Room 25.5°",
+        "props": [
+            {
+                "p": "payload"
+            }
+        ],
+        "payload": "{\"temperature\":25.5}",
+        "payloadType": "json",
+        "x": 150,
+        "y": 160,
+        "wires": [
+            [
+                "8aeee14dd51be0c3"
+            ]
+        ]
+    },
+    {
+        "devicename": "AC unit",
+        "roomhint": "",
+        "name": "",
+        "modes": "off,cool,heat,auto,fan-only",
+        "unit": "C",
+        "rangeMin": "16",
+        "rangeMax": "30",
+        "topic": "",
+        "passthru": false,
+        "bufferRangeCelsius": 2,
+        "twofactor": "off",
+        "twofactorpin": "",
+        "filter": false,
+        "percentcontrol": false,
+        "language": "en",
+        "speeds": [
+            {
+                "v": "low",
+                "n": "Low"
+            },
+            {
+                "v": "medium",
+                "n": "Medium"
+            },
+            {
+                "v": "high",
+                "n": "High"
+            }
+        ],
+        "id": "8aeee14dd51be0c3",
+        "type": "noraf-ac",
+        "nora": "8aeee14dcfg00000",
+        "x": 370,
+        "y": 120,
+        "wires": [
+            [
+                "8aeee14d9d6f15f6"
+            ]
+        ]
+    },
+    {
+        "id": "8aeee14d9d6f15f6",
+        "type": "debug",
+        "name": "",
+        "active": true,
+        "tosidebar": true,
+        "complete": "false",
+        "x": 570,
+        "y": 120,
+        "wires": []
+    },
+    {
+        "id": "8aeee14dcfg00000",
+        "type": "noraf-config",
+        "name": "nora config",
+        "group": "",
+        "twofactor": "off",
+        "twofactorpin": "",
+        "localexecution": true,
+        "structure": "",
+        "storeStateInContext": false,
+        "disableValidationErrors": false,
+        "sendDeviceNameAndLocation": false
+    }
+]

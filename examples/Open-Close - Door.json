@@ -1,0 +1,181 @@
+[
+    {
+        "devicename": "Water",
+        "roomhint": "",
+        "name": "",
+        "directions": "",
+        "openclosetype": "VALVE",
+        "passthru": false,
+        "errorifstateunchaged": false,
+        "discrete": false,
+        "lockunlock": false,
+        "commandonly": false,
+        "queryonly": false,
+        "topic": "",
+        "openvalue": "true",
+        "openvalueType": "bool",
+        "closevalue": "false",
+        "closevalueType": "bool",
+        "twofactor": "off",
+        "twofactorpin": "",
+        "filter": false,
+        "id": "fd79bf51afe1e3b0",
+        "type": "noraf-openclose",
+        "nora": "fd79bf51cfg00000",
+        "x": 790,
+        "y": 220,
+        "wires": [
+            [
+                "fd79bf5145b8c4b6"
+            ]
+        ]
+    },
+    {
+        "id": "fd79bf5145b8c4b6",
+        "type": "debug",
+        "name": "",
+        "active": true,
+        "tosidebar": true,
+        "console": false,
+        "tostatus": false,
+        "complete": "false",
+        "statusVal": "",
+        "statusType": "auto",
+        "x": 970,
+        "y": 220,
+        "wires": []
+    },
+    {
+        "id": "fd79bf515fa29519",
+        "type": "inject",
+        "name": "Open",
+        "props": [
+            {
+                "p": "payload"
+            }
+        ],
+        "repeat": "",
+        "crontab": "",
+        "once": false,
+        "onceDelay": 0.1,
+        "topic": "",
+        "payload": "{\"open\":100}",
+        "payloadType": "json",
+        "x": 590,
+        "y": 120,
+        "wires": [
+            [
+                "fd79bf51afe1e3b0"
+            ]
+        ]
+    },
+    {
+        "id": "fd79bf51b5b7315c",
+        "type": "inject",
+        "name": "Close",
+        "props": [
+            {
+                "p": "payload"
+            }
+        ],
+        "repeat": "",
+        "crontab": "",
+        "once": false,
+        "onceDelay": 0.1,
+        "topic": "",
+        "payload": "{\"open\":0}",
+        "payloadType": "json",
+        "x": 590,
+        "y": 160,
+        "wires": [
+            [
+                "fd79bf51afe1e3b0"
+            ]
+        ]
+    },
+    {
+        "id": "fd79bf5132c7baeb",
+        "type": "inject",
+        "name": "Offline",
+        "props": [
+            {
+                "p": "payload"
+            }
+        ],
+        "repeat": "",
+        "crontab": "",
+        "once": false,
+        "onceDelay": 0.1,
+        "topic": "",
+        "payload": "{\"online\":false}",
+        "payloadType": "json",
+        "x": 590,
+        "y": 240,
+        "wires": [
+            [
+                "fd79bf51afe1e3b0"
+            ]
+        ]
+    },
+    {
+        "id": "fd79bf51d57f1942",
+        "type": "inject",
+        "name": "Online",
+        "props": [
+            {
+                "p": "payload"
+            }
+        ],
+        "repeat": "",
+        "crontab": "",
+        "once": false,
+        "onceDelay": 0.1,
+        "topic": "",
+        "payload": "{\"online\":true}",
+        "payloadType": "json",
+        "x": 590,
+        "y": 280,
+        "wires": [
+            [
+                "fd79bf51afe1e3b0"
+            ]
+        ]
+    },
+    {
+        "id": "fd79bf51b766121f",
+        "type": "inject",
+        "name": "50%",
+        "props": [
+            {
+                "p": "payload"
+            }
+        ],
+        "repeat": "",
+        "crontab": "",
+        "once": false,
+        "onceDelay": 0.1,
+        "topic": "",
+        "payload": "{\"open\":50}",
+        "payloadType": "json",
+        "x": 590,
+        "y": 200,
+        "wires": [
+            [
+                "fd79bf51afe1e3b0"
+            ]
+        ]
+    },
+    {
+        "id": "fd79bf51cfg00000",
+        "type": "noraf-config",
+        "name": "nora config",
+        "group": "",
+        "twofactor": "off",
+        "twofactorpin": "",
+        "localexecution": true,
+        "structure": "",
+        "storeStateInContext": false,
+        "disableValidationErrors": false,
+        "sendDeviceNameAndLocation": false
+    }
+]

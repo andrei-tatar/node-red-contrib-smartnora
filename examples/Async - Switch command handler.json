@@ -1,0 +1,87 @@
+[
+    {
+        "name": "response",
+        "id": "d981464d4c028bf8",
+        "type": "noraf-async",
+        "x": 620,
+        "y": 260,
+        "wires": [],
+        "nora": "d981464dcfg00000"
+    },
+    {
+        "id": "d981464d8e066bfb",
+        "type": "function",
+        "name": "",
+        "func": "//we only replace the payload, to keep the msg id intact\n\nmsg.payload = {\n    state: {\n        on: msg.payload.on,\n    },\n};\n\nreturn msg;",
+        "outputs": 1,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 480,
+        "y": 260,
+        "wires": [
+            [
+                "d981464d4c028bf8"
+            ]
+        ]
+    },
+    {
+        "devicename": "Thingie",
+        "roomhint": "",
+        "name": "",
+        "passthru": false,
+        "errorifstateunchaged": false,
+        "topic": "",
+        "onvalue": "true",
+        "onvalueType": "bool",
+        "offvalue": "false",
+        "offvalueType": "bool",
+        "twofactor": "off",
+        "twofactorpin": "",
+        "filter": false,
+        "asyncCmd": true,
+        "outputs": 2,
+        "id": "d981464dd2efb301",
+        "type": "noraf-switch",
+        "nora": "d981464dcfg00000",
+        "x": 300,
+        "y": 240,
+        "wires": [
+            [
+                "d981464ddad6b3d1"
+            ],
+            [
+                "d981464d8e066bfb"
+            ]
+        ]
+    },
+    {
+        "id": "d981464ddad6b3d1",
+        "type": "debug",
+        "name": "",
+        "active": true,
+        "tosidebar": true,
+        "console": false,
+        "tostatus": false,
+        "complete": "false",
+        "statusVal": "",
+        "statusType": "auto",
+        "x": 490,
+        "y": 220,
+        "wires": []
+    },
+    {
+        "id": "d981464dcfg00000",
+        "type": "noraf-config",
+        "name": "nora config",
+        "group": "",
+        "twofactor": "off",
+        "twofactorpin": "",
+        "localexecution": true,
+        "structure": "",
+        "storeStateInContext": false,
+        "disableValidationErrors": false,
+        "sendDeviceNameAndLocation": false
+    }
+]

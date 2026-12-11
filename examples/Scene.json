@@ -1,0 +1,53 @@
+[
+    {
+        "id": "334460036637d7d4",
+        "type": "debug",
+        "name": "",
+        "active": true,
+        "tosidebar": true,
+        "console": false,
+        "tostatus": false,
+        "complete": "false",
+        "statusVal": "",
+        "statusType": "auto",
+        "x": 1000,
+        "y": 220,
+        "wires": []
+    },
+    {
+        "devicename": "Scene",
+        "roomhint": "",
+        "scenereversible": true,
+        "name": "",
+        "topic": "",
+        "onvalue": "true",
+        "onvalueType": "bool",
+        "offvalue": "false",
+        "offvalueType": "bool",
+        "twofactor": "off",
+        "twofactorpin": "",
+        "id": "3344600344b3c111",
+        "type": "noraf-scene",
+        "nora": "33446003cfg00000",
+        "x": 830,
+        "y": 220,
+        "wires": [
+            [
+                "334460036637d7d4"
+            ]
+        ]
+    },
+    {
+        "id": "33446003cfg00000",
+        "type": "noraf-config",
+        "name": "nora config",
+        "group": "",
+        "twofactor": "off",
+        "twofactorpin": "",
+        "localexecution": true,
+        "structure": "",
+        "storeStateInContext": false,
+        "disableValidationErrors": false,
+        "sendDeviceNameAndLocation": false
+    }
+]

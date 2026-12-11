@@ -1,0 +1,155 @@
+[
+    {
+        "id": "b74dd64fc166a155",
+        "type": "inject",
+        "name": "Start",
+        "props": [
+            {
+                "p": "payload"
+            }
+        ],
+        "repeat": "",
+        "crontab": "",
+        "once": false,
+        "onceDelay": 0.1,
+        "topic": "",
+        "payload": "{\"isRunning\":true}",
+        "payloadType": "json",
+        "x": 150,
+        "y": 40,
+        "wires": [
+            [
+                "b74dd64f96d2587a"
+            ]
+        ]
+    },
+    {
+        "id": "b74dd64f5f5be133",
+        "type": "inject",
+        "name": "Stop",
+        "props": [
+            {
+                "p": "payload"
+            }
+        ],
+        "repeat": "",
+        "crontab": "",
+        "once": false,
+        "onceDelay": 0.1,
+        "topic": "",
+        "payload": "{\"isRunning\":false}",
+        "payloadType": "json",
+        "x": 150,
+        "y": 80,
+        "wires": [
+            [
+                "b74dd64f96d2587a"
+            ]
+        ]
+    },
+    {
+        "id": "b74dd64f07081653",
+        "type": "inject",
+        "name": "Start front zone",
+        "props": [
+            {
+                "p": "payload"
+            }
+        ],
+        "repeat": "",
+        "crontab": "",
+        "once": false,
+        "onceDelay": 0.1,
+        "topic": "",
+        "payload": "{\"isRunning\":true,\"activeZones\":[\"front\"]}",
+        "payloadType": "json",
+        "x": 150,
+        "y": 120,
+        "wires": [
+            [
+                "b74dd64f96d2587a"
+            ]
+        ]
+    },
+    {
+        "id": "b74dd64f6314270a",
+        "type": "inject",
+        "name": "10 min timer",
+        "props": [
+            {
+                "p": "payload"
+            }
+        ],
+        "repeat": "",
+        "crontab": "",
+        "once": false,
+        "onceDelay": 0.1,
+        "topic": "",
+        "payload": "{\"timerRemainingSec\":600}",
+        "payloadType": "json",
+        "x": 150,
+        "y": 160,
+        "wires": [
+            [
+                "b74dd64f96d2587a"
+            ]
+        ]
+    },
+    {
+        "devicename": "sprinkler",
+        "roomhint": "",
+        "name": "",
+        "startStopSupported": true,
+        "startStopPausable": false,
+        "startStopZones": [
+            "front",
+            "back"
+        ],
+        "timerSupported": true,
+        "timerMaxLimitSeconds": 3600,
+        "timerMode": "cq",
+        "topic": "",
+        "passthru": false,
+        "asyncCmd": false,
+        "outputs": 1,
+        "id": "b74dd64f96d2587a",
+        "type": "noraf-sprinkler",
+        "x": 380,
+        "y": 120,
+        "wires": [
+            [
+                "b74dd64ffd3ed01a"
+            ]
+        ],
+        "nora": "b74dd64fcfg00000"
+    },
+    {
+        "id": "b74dd64ffd3ed01a",
+        "type": "debug",
+        "name": "",
+        "active": true,
+        "tosidebar": true,
+        "console": false,
+        "tostatus": false,
+        "complete": "payload",
+        "targetType": "msg",
+        "statusVal": "",
+        "statusType": "auto",
+        "x": 600,
+        "y": 120,
+        "wires": []
+    },
+    {
+        "id": "b74dd64fcfg00000",
+        "type": "noraf-config",
+        "name": "nora config",
+        "group": "",
+        "twofactor": "off",
+        "twofactorpin": "",
+        "localexecution": true,
+        "structure": "",
+        "storeStateInContext": false,
+        "disableValidationErrors": false,
+        "sendDeviceNameAndLocation": false
+    }
+]

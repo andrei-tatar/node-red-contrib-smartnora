@@ -1,0 +1,152 @@
+[
+    {
+        "id": "5fe15df2f0cfa9f1",
+        "type": "inject",
+        "name": "Start",
+        "props": [
+            {
+                "p": "payload"
+            }
+        ],
+        "repeat": "",
+        "crontab": "",
+        "once": false,
+        "onceDelay": 0.1,
+        "topic": "",
+        "payload": "{\"isRunning\":true}",
+        "payloadType": "json",
+        "x": 150,
+        "y": 40,
+        "wires": [
+            [
+                "5fe15df2c7282290"
+            ]
+        ]
+    },
+    {
+        "id": "5fe15df25c4790f9",
+        "type": "inject",
+        "name": "Pause",
+        "props": [
+            {
+                "p": "payload"
+            }
+        ],
+        "repeat": "",
+        "crontab": "",
+        "once": false,
+        "onceDelay": 0.1,
+        "topic": "",
+        "payload": "{\"isRunning\":false,\"isPaused\":true}",
+        "payloadType": "json",
+        "x": 150,
+        "y": 80,
+        "wires": [
+            [
+                "5fe15df2c7282290"
+            ]
+        ]
+    },
+    {
+        "id": "5fe15df2d1bf67ad",
+        "type": "inject",
+        "name": "Stop",
+        "props": [
+            {
+                "p": "payload"
+            }
+        ],
+        "repeat": "",
+        "crontab": "",
+        "once": false,
+        "onceDelay": 0.1,
+        "topic": "",
+        "payload": "{\"isRunning\":false,\"isPaused\":false}",
+        "payloadType": "json",
+        "x": 150,
+        "y": 120,
+        "wires": [
+            [
+                "5fe15df2c7282290"
+            ]
+        ]
+    },
+    {
+        "id": "5fe15df2f39216fb",
+        "type": "inject",
+        "name": "Docked",
+        "props": [
+            {
+                "p": "payload"
+            }
+        ],
+        "repeat": "",
+        "crontab": "",
+        "once": false,
+        "onceDelay": 0.1,
+        "topic": "",
+        "payload": "{\"isDocked\":true}",
+        "payloadType": "json",
+        "x": 150,
+        "y": 160,
+        "wires": [
+            [
+                "5fe15df2c7282290"
+            ]
+        ]
+    },
+    {
+        "devicename": "Vacuum",
+        "roomhint": "",
+        "name": "",
+        "onOffSupported": true,
+        "onOffMode": "cq",
+        "dockSupported": true,
+        "returnDockErrorCodeIfAlreadyDocked": false,
+        "startStopPausable": true,
+        "topic": "",
+        "passthru": false,
+        "twofactor": "off",
+        "twofactorpin": "",
+        "filter": false,
+        "id": "5fe15df2c7282290",
+        "type": "noraf-vacuum",
+        "x": 380,
+        "y": 120,
+        "wires": [
+            [
+                "5fe15df2a722b361"
+            ]
+        ],
+        "nora": "5fe15df2cfg00000"
+    },
+    {
+        "id": "5fe15df2a722b361",
+        "type": "debug",
+        "name": "",
+        "active": true,
+        "tosidebar": true,
+        "console": false,
+        "tostatus": false,
+        "complete": "payload",
+        "targetType": "msg",
+        "statusVal": "",
+        "statusType": "auto",
+        "x": 600,
+        "y": 120,
+        "wires": []
+    },
+    {
+        "id": "5fe15df2cfg00000",
+        "type": "noraf-config",
+        "name": "nora config",
+        "group": "",
+        "twofactor": "off",
+        "twofactorpin": "",
+        "localexecution": true,
+        "structure": "",
+        "storeStateInContext": false,
+        "disableValidationErrors": false,
+        "sendDeviceNameAndLocation": false
+    }
+]

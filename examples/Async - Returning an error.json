@@ -1,0 +1,135 @@
+[
+    {
+        "id": "ee21d6bcfc9c9f40",
+        "type": "inject",
+        "name": "on",
+        "props": [
+            {
+                "p": "payload"
+            }
+        ],
+        "repeat": "",
+        "crontab": "",
+        "once": false,
+        "onceDelay": 0.1,
+        "topic": "",
+        "payload": "true",
+        "payloadType": "bool",
+        "x": 150,
+        "y": 220,
+        "wires": [
+            [
+                "ee21d6bc0db74946"
+            ]
+        ]
+    },
+    {
+        "name": "response",
+        "id": "ee21d6bcee2a592c",
+        "type": "noraf-async",
+        "x": 620,
+        "y": 260,
+        "wires": [],
+        "nora": "ee21d6bccfg00000"
+    },
+    {
+        "id": "ee21d6bc84cd27c0",
+        "type": "function",
+        "name": "",
+        "func": "//we only replace the payload, to keep the msg id intact\n\nif (msg.payload.on) {\n    msg.payload = {\n        errorCode: 'alreadyOn',\n    };\n} else {\n    msg.payload = {\n        state: {\n            on: false,\n        },\n    };\n}\n\nreturn msg;",
+        "outputs": 1,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 480,
+        "y": 260,
+        "wires": [
+            [
+                "ee21d6bcee2a592c"
+            ]
+        ]
+    },
+    {
+        "devicename": "Thingie",
+        "roomhint": "",
+        "name": "",
+        "passthru": false,
+        "errorifstateunchaged": false,
+        "topic": "",
+        "onvalue": "true",
+        "onvalueType": "bool",
+        "offvalue": "false",
+        "offvalueType": "bool",
+        "twofactor": "off",
+        "twofactorpin": "",
+        "filter": false,
+        "asyncCmd": true,
+        "outputs": 2,
+        "id": "ee21d6bc0db74946",
+        "type": "noraf-switch",
+        "nora": "ee21d6bccfg00000",
+        "x": 300,
+        "y": 240,
+        "wires": [
+            [
+                "ee21d6bc6063e4e9"
+            ],
+            [
+                "ee21d6bc84cd27c0"
+            ]
+        ]
+    },
+    {
+        "id": "ee21d6bc6063e4e9",
+        "type": "debug",
+        "name": "",
+        "active": true,
+        "tosidebar": true,
+        "console": false,
+        "tostatus": false,
+        "complete": "false",
+        "statusVal": "",
+        "statusType": "auto",
+        "x": 490,
+        "y": 220,
+        "wires": []
+    },
+    {
+        "id": "ee21d6bc6da939c6",
+        "type": "inject",
+        "name": "off",
+        "props": [
+            {
+                "p": "payload"
+            }
+        ],
+        "repeat": "",
+        "crontab": "",
+        "once": false,
+        "onceDelay": 0.1,
+        "topic": "",
+        "payload": "false",
+        "payloadType": "bool",
+        "x": 150,
+        "y": 260,
+        "wires": [
+            [
+                "ee21d6bc0db74946"
+            ]
+        ]
+    },
+    {
+        "id": "ee21d6bccfg00000",
+        "type": "noraf-config",
+        "name": "nora config",
+        "group": "",
+        "twofactor": "off",
+        "twofactorpin": "",
+        "localexecution": true,
+        "structure": "",
+        "storeStateInContext": false,
+        "disableValidationErrors": false,
+        "sendDeviceNameAndLocation": false
+    }
+]

@@ -1,0 +1,98 @@
+[
+    {
+        "id": "dfef71b846dbb0cf",
+        "type": "inject",
+        "name": "Arm (home)",
+        "props": [
+            {
+                "p": "payload"
+            }
+        ],
+        "payload": "{\"isArmed\":true,\"currentArmLevel\":\"L1\"}",
+        "payloadType": "json",
+        "x": 150,
+        "y": 80,
+        "wires": [
+            [
+                "dfef71b8daab7c78"
+            ]
+        ]
+    },
+    {
+        "id": "dfef71b8ff14b523",
+        "type": "inject",
+        "name": "Disarm",
+        "props": [
+            {
+                "p": "payload"
+            }
+        ],
+        "payload": "{\"isArmed\":false}",
+        "payloadType": "json",
+        "x": 150,
+        "y": 120,
+        "wires": [
+            [
+                "dfef71b8daab7c78"
+            ]
+        ]
+    },
+    {
+        "devicename": "Security System",
+        "roomhint": "",
+        "name": "",
+        "passthru": false,
+        "topic": "",
+        "twofactor": "off",
+        "twofactorpin": "",
+        "filter": false,
+        "language": "en",
+        "armLevels": [
+            {
+                "v": "L1",
+                "n": "home and guarding,SL1"
+            },
+            {
+                "v": "L2",
+                "n": "away and guarding,SL2"
+            }
+        ],
+        "asyncCmd": false,
+        "outputs": 1,
+        "errorifstateunchaged": false,
+        "id": "dfef71b8daab7c78",
+        "type": "noraf-security",
+        "nora": "dfef71b8cfg00000",
+        "x": 380,
+        "y": 100,
+        "wires": [
+            [
+                "dfef71b8fb4c89e5"
+            ]
+        ]
+    },
+    {
+        "id": "dfef71b8fb4c89e5",
+        "type": "debug",
+        "name": "",
+        "active": true,
+        "tosidebar": true,
+        "complete": "false",
+        "x": 590,
+        "y": 100,
+        "wires": []
+    },
+    {
+        "id": "dfef71b8cfg00000",
+        "type": "noraf-config",
+        "name": "nora config",
+        "group": "",
+        "twofactor": "off",
+        "twofactorpin": "",
+        "localexecution": true,
+        "structure": "",
+        "storeStateInContext": false,
+        "disableValidationErrors": false,
+        "sendDeviceNameAndLocation": false
+    }
+]

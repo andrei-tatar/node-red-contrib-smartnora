@@ -1,0 +1,232 @@
+[
+    {
+        "id": "dfcd77ede15bc39c",
+        "type": "inject",
+        "name": "on",
+        "props": [
+            {
+                "p": "payload"
+            }
+        ],
+        "repeat": "",
+        "crontab": "",
+        "once": false,
+        "onceDelay": 0.1,
+        "topic": "",
+        "payload": "{\"on\": true}",
+        "payloadType": "json",
+        "x": 670,
+        "y": 120,
+        "wires": [
+            [
+                "dfcd77ed3a956b5b"
+            ]
+        ]
+    },
+    {
+        "id": "dfcd77edbed56b17",
+        "type": "inject",
+        "name": "Offline",
+        "props": [
+            {
+                "p": "payload"
+            }
+        ],
+        "repeat": "",
+        "crontab": "",
+        "once": false,
+        "onceDelay": 0.1,
+        "topic": "",
+        "payload": "{\"online\":false}",
+        "payloadType": "json",
+        "x": 670,
+        "y": 320,
+        "wires": [
+            [
+                "dfcd77ed3a956b5b"
+            ]
+        ]
+    },
+    {
+        "id": "dfcd77edf62a2a9a",
+        "type": "inject",
+        "name": "Online",
+        "props": [
+            {
+                "p": "payload"
+            }
+        ],
+        "repeat": "",
+        "crontab": "",
+        "once": false,
+        "onceDelay": 0.1,
+        "topic": "",
+        "payload": "{\"online\":true}",
+        "payloadType": "json",
+        "x": 670,
+        "y": 360,
+        "wires": [
+            [
+                "dfcd77ed3a956b5b"
+            ]
+        ]
+    },
+    {
+        "id": "dfcd77ed7b923fc9",
+        "type": "debug",
+        "name": "",
+        "active": true,
+        "tosidebar": true,
+        "console": false,
+        "tostatus": false,
+        "complete": "false",
+        "statusVal": "",
+        "statusType": "auto",
+        "x": 1020,
+        "y": 280,
+        "wires": []
+    },
+    {
+        "id": "dfcd77ed42fcbed4",
+        "type": "inject",
+        "name": "off",
+        "props": [
+            {
+                "p": "payload"
+            }
+        ],
+        "repeat": "",
+        "crontab": "",
+        "once": false,
+        "onceDelay": 0.1,
+        "topic": "",
+        "payload": "{\"on\": false}",
+        "payloadType": "json",
+        "x": 670,
+        "y": 160,
+        "wires": [
+            [
+                "dfcd77ed3a956b5b"
+            ]
+        ]
+    },
+    {
+        "id": "dfcd77ed40f76273",
+        "type": "inject",
+        "name": "red",
+        "props": [
+            {
+                "p": "payload"
+            }
+        ],
+        "repeat": "",
+        "crontab": "",
+        "once": false,
+        "onceDelay": 0.1,
+        "topic": "",
+        "payload": "{\"color\": {\"spectrumRgb\": 16711680}}",
+        "payloadType": "json",
+        "x": 670,
+        "y": 200,
+        "wires": [
+            [
+                "dfcd77ed3a956b5b"
+            ]
+        ]
+    },
+    {
+        "id": "dfcd77ed86d9db7c",
+        "type": "inject",
+        "name": "green",
+        "props": [
+            {
+                "p": "payload"
+            }
+        ],
+        "repeat": "",
+        "crontab": "",
+        "once": false,
+        "onceDelay": 0.1,
+        "topic": "",
+        "payload": "{\"color\": {\"spectrumRgb\": 65280}}",
+        "payloadType": "json",
+        "x": 670,
+        "y": 240,
+        "wires": [
+            [
+                "dfcd77ed3a956b5b"
+            ]
+        ]
+    },
+    {
+        "id": "dfcd77edc1c8c1d3",
+        "type": "inject",
+        "name": "blue",
+        "props": [
+            {
+                "p": "payload"
+            }
+        ],
+        "repeat": "",
+        "crontab": "",
+        "once": false,
+        "onceDelay": 0.1,
+        "topic": "",
+        "payload": "{\"color\": {\"spectrumRgb\": 255}}",
+        "payloadType": "json",
+        "x": 670,
+        "y": 280,
+        "wires": [
+            [
+                "dfcd77ed3a956b5b"
+            ]
+        ]
+    },
+    {
+        "devicename": "Light",
+        "lightcolor": true,
+        "brightnesscontrol": false,
+        "commandonlycolor": false,
+        "turnonwhenbrightnesschanges": true,
+        "passthru": false,
+        "errorifstateunchaged": false,
+        "statepayload": true,
+        "brightnessoverride": "",
+        "roomhint": "",
+        "name": "",
+        "colortype": "rgb",
+        "topic": "",
+        "onvalue": "true",
+        "onvalueType": "bool",
+        "offvalue": "false",
+        "offvalueType": "bool",
+        "temperaturemin": "2700",
+        "temperaturemax": "5500",
+        "twofactor": "off",
+        "twofactorpin": "",
+        "filter": false,
+        "id": "dfcd77ed3a956b5b",
+        "type": "noraf-light",
+        "nora": "dfcd77edcfg00000",
+        "x": 870,
+        "y": 280,
+        "wires": [
+            [
+                "dfcd77ed7b923fc9"
+            ]
+        ]
+    },
+    {
+        "id": "dfcd77edcfg00000",
+        "type": "noraf-config",
+        "name": "nora config",
+        "group": "",
+        "twofactor": "off",
+        "twofactorpin": "",
+        "localexecution": true,
+        "structure": "",
+        "storeStateInContext": false,
+        "disableValidationErrors": false,
+        "sendDeviceNameAndLocation": false
+    }
+]

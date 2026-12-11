@@ -1,0 +1,211 @@
+[
+    {
+        "devicename": "Lock",
+        "roomhint": "",
+        "name": "",
+        "passthru": false,
+        "errorifstateunchaged": false,
+        "topic": "",
+        "lockValue": "true",
+        "lockValueType": "bool",
+        "unlockValue": "false",
+        "unlockValueType": "bool",
+        "jammedValue": "true",
+        "jammedValueType": "bool",
+        "unjammedValue": "false",
+        "unjammedValueType": "bool",
+        "twofactor": "pin",
+        "twofactorpin": "1234",
+        "filter": false,
+        "id": "891ebccd5f0ba855",
+        "type": "noraf-lock",
+        "nora": "891ebccdcfg00000",
+        "x": 930,
+        "y": 200,
+        "wires": [
+            [
+                "891ebccdaf607c6c"
+            ]
+        ]
+    },
+    {
+        "id": "891ebccddf68a8f2",
+        "type": "inject",
+        "name": "Offline",
+        "props": [
+            {
+                "p": "payload"
+            }
+        ],
+        "repeat": "",
+        "crontab": "",
+        "once": false,
+        "onceDelay": 0.1,
+        "topic": "",
+        "payload": "{\"online\":false}",
+        "payloadType": "json",
+        "x": 690,
+        "y": 300,
+        "wires": [
+            [
+                "891ebccd5f0ba855"
+            ]
+        ]
+    },
+    {
+        "id": "891ebccd91a48c59",
+        "type": "inject",
+        "name": "Online",
+        "props": [
+            {
+                "p": "payload"
+            }
+        ],
+        "repeat": "",
+        "crontab": "",
+        "once": false,
+        "onceDelay": 0.1,
+        "topic": "",
+        "payload": "{\"online\":true}",
+        "payloadType": "json",
+        "x": 690,
+        "y": 340,
+        "wires": [
+            [
+                "891ebccd5f0ba855"
+            ]
+        ]
+    },
+    {
+        "id": "891ebccd0257a39b",
+        "type": "inject",
+        "name": "Lock",
+        "props": [
+            {
+                "p": "payload"
+            }
+        ],
+        "repeat": "",
+        "crontab": "",
+        "once": false,
+        "onceDelay": 0.1,
+        "topic": "",
+        "payload": "true",
+        "payloadType": "bool",
+        "x": 690,
+        "y": 120,
+        "wires": [
+            [
+                "891ebccd5f0ba855"
+            ]
+        ]
+    },
+    {
+        "id": "891ebccd47bf2db5",
+        "type": "inject",
+        "name": "Unlock",
+        "props": [
+            {
+                "p": "payload"
+            }
+        ],
+        "repeat": "",
+        "crontab": "",
+        "once": false,
+        "onceDelay": 0.1,
+        "topic": "",
+        "payload": "false",
+        "payloadType": "bool",
+        "x": 690,
+        "y": 160,
+        "wires": [
+            [
+                "891ebccd5f0ba855"
+            ]
+        ]
+    },
+    {
+        "id": "891ebccd00d09494",
+        "type": "inject",
+        "name": "Jammed",
+        "props": [
+            {
+                "p": "payload"
+            },
+            {
+                "p": "topic",
+                "vt": "str"
+            }
+        ],
+        "repeat": "",
+        "crontab": "",
+        "once": false,
+        "onceDelay": 0.1,
+        "topic": "jammed",
+        "payload": "true",
+        "payloadType": "bool",
+        "x": 700,
+        "y": 200,
+        "wires": [
+            [
+                "891ebccd5f0ba855"
+            ]
+        ]
+    },
+    {
+        "id": "891ebccd33603bc7",
+        "type": "inject",
+        "name": "Unjammed",
+        "props": [
+            {
+                "p": "payload"
+            },
+            {
+                "p": "topic",
+                "vt": "str"
+            }
+        ],
+        "repeat": "",
+        "crontab": "",
+        "once": false,
+        "onceDelay": 0.1,
+        "topic": "jammed",
+        "payload": "false",
+        "payloadType": "bool",
+        "x": 700,
+        "y": 240,
+        "wires": [
+            [
+                "891ebccd5f0ba855"
+            ]
+        ]
+    },
+    {
+        "id": "891ebccdaf607c6c",
+        "type": "debug",
+        "name": "",
+        "active": true,
+        "tosidebar": true,
+        "console": false,
+        "tostatus": false,
+        "complete": "false",
+        "statusVal": "",
+        "statusType": "auto",
+        "x": 1100,
+        "y": 200,
+        "wires": []
+    },
+    {
+        "id": "891ebccdcfg00000",
+        "type": "noraf-config",
+        "name": "nora config",
+        "group": "",
+        "twofactor": "off",
+        "twofactorpin": "",
+        "localexecution": true,
+        "structure": "",
+        "storeStateInContext": false,
+        "disableValidationErrors": false,
+        "sendDeviceNameAndLocation": false
+    }
+]

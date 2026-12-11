@@ -1,0 +1,136 @@
+[
+    {
+        "devicename": "Sensor",
+        "roomhint": "",
+        "name": "",
+        "temperature": true,
+        "unit": "C",
+        "humidity": false,
+        "passthru": false,
+        "topic": "",
+        "filter": false,
+        "sensorSupport": false,
+        "sensorType": "AirQuality",
+        "sensorStates": [],
+        "sensorStatesThatNotify": [],
+        "sensorNumeric": true,
+        "openCloseSupport": false,
+        "openCloseDiscrete": false,
+        "onOffSupport": false,
+        "id": "9101fc17c4cabdd0",
+        "type": "noraf-sensor",
+        "nora": "9101fc17cfg00000",
+        "x": 420,
+        "y": 120,
+        "wires": []
+    },
+    {
+        "id": "9101fc17af29a757",
+        "type": "inject",
+        "name": "",
+        "props": [
+            {
+                "p": "payload"
+            }
+        ],
+        "repeat": "",
+        "crontab": "",
+        "once": false,
+        "onceDelay": 0.1,
+        "topic": "",
+        "payload": "{\"temperature\": 24}",
+        "payloadType": "json",
+        "x": 170,
+        "y": 120,
+        "wires": [
+            [
+                "9101fc17c4cabdd0"
+            ]
+        ]
+    },
+    {
+        "id": "9101fc176fee2e2d",
+        "type": "inject",
+        "name": "",
+        "props": [
+            {
+                "p": "payload"
+            }
+        ],
+        "repeat": "",
+        "crontab": "",
+        "once": false,
+        "onceDelay": 0.1,
+        "topic": "",
+        "payload": "{\"temperature\": 25}",
+        "payloadType": "json",
+        "x": 170,
+        "y": 160,
+        "wires": [
+            [
+                "9101fc17c4cabdd0"
+            ]
+        ]
+    },
+    {
+        "id": "9101fc1720c722b7",
+        "type": "inject",
+        "name": "",
+        "props": [
+            {
+                "p": "payload"
+            }
+        ],
+        "repeat": "",
+        "crontab": "",
+        "once": false,
+        "onceDelay": 0.1,
+        "topic": "",
+        "payload": "{\"online\": false}",
+        "payloadType": "json",
+        "x": 160,
+        "y": 200,
+        "wires": [
+            [
+                "9101fc17c4cabdd0"
+            ]
+        ]
+    },
+    {
+        "id": "9101fc1789856af1",
+        "type": "inject",
+        "name": "",
+        "props": [
+            {
+                "p": "payload"
+            }
+        ],
+        "repeat": "",
+        "crontab": "",
+        "once": false,
+        "onceDelay": 0.1,
+        "topic": "",
+        "payload": "{\"online\": true}",
+        "payloadType": "json",
+        "x": 150,
+        "y": 240,
+        "wires": [
+            [
+                "9101fc17c4cabdd0"
+            ]
+        ]
+    },
+    {
+        "id": "9101fc17cfg00000",
+        "type": "noraf-config",
+        "name": "nora config",
+        "group": "",
+        "twofactor": "off",
+        "twofactorpin": "",
+        "localexecution": true,
+        "structure": "",
+        "storeStateInContext": false,
+        "disableValidationErrors": false,
+        "sendDeviceNameAndLocation": false
+    }
+]

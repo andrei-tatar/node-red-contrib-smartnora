@@ -1,0 +1,127 @@
+[
+    {
+        "devicename": "my sous vide",
+        "roomhint": "",
+        "name": "",
+        "onOffSupported": true,
+        "onOffMode": "cq",
+        "temperatureSupported": true,
+        "temperatureMode": "cq",
+        "temperatureUnit": "C",
+        "temperatureStepSize": 1,
+        "temperatureRangeMin": "",
+        "temperatureRangeMax": "",
+        "startStopSupported": false,
+        "startStopPausable": false,
+        "timerSupported": true,
+        "timerMaxLimitSeconds": 3600,
+        "timerMode": "cq",
+        "topic": "",
+        "passthru": false,
+        "id": "e42d38dfc88863a9",
+        "type": "noraf-sousvide",
+        "nora": "e42d38dfcfg00000",
+        "x": 1010,
+        "y": 220,
+        "wires": [
+            []
+        ]
+    },
+    {
+        "id": "e42d38df8cdd4615",
+        "type": "inject",
+        "name": "setpoint: 60C",
+        "props": [
+            {
+                "p": "payload"
+            },
+            {
+                "p": "topic",
+                "vt": "str"
+            }
+        ],
+        "repeat": "",
+        "crontab": "",
+        "once": false,
+        "onceDelay": 0.1,
+        "topic": "",
+        "payload": "{\"thermostatTemperatureSetpoint\":60}",
+        "payloadType": "json",
+        "x": 750,
+        "y": 220,
+        "wires": [
+            [
+                "e42d38dfc88863a9"
+            ]
+        ]
+    },
+    {
+        "id": "e42d38df2b5f21a9",
+        "type": "inject",
+        "name": "1 hour timer",
+        "props": [
+            {
+                "p": "payload"
+            },
+            {
+                "p": "topic",
+                "vt": "str"
+            }
+        ],
+        "repeat": "",
+        "crontab": "",
+        "once": false,
+        "onceDelay": 0.1,
+        "topic": "",
+        "payload": "{\"timerRemainingSec\":3600,\"timerPaused\":false}",
+        "payloadType": "json",
+        "x": 750,
+        "y": 260,
+        "wires": [
+            [
+                "e42d38dfc88863a9"
+            ]
+        ]
+    },
+    {
+        "id": "e42d38df1c0b47e0",
+        "type": "inject",
+        "name": "pause timer",
+        "props": [
+            {
+                "p": "payload"
+            },
+            {
+                "p": "topic",
+                "vt": "str"
+            }
+        ],
+        "repeat": "",
+        "crontab": "",
+        "once": false,
+        "onceDelay": 0.1,
+        "topic": "",
+        "payload": "{\"timerPaused\":true}",
+        "payloadType": "json",
+        "x": 750,
+        "y": 300,
+        "wires": [
+            [
+                "e42d38dfc88863a9"
+            ]
+        ]
+    },
+    {
+        "id": "e42d38dfcfg00000",
+        "type": "noraf-config",
+        "name": "nora config",
+        "group": "",
+        "twofactor": "off",
+        "twofactorpin": "",
+        "localexecution": true,
+        "structure": "",
+        "storeStateInContext": false,
+        "disableValidationErrors": false,
+        "sendDeviceNameAndLocation": false
+    }
+]

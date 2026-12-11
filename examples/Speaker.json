@@ -1,0 +1,124 @@
+[
+    {
+        "id": "7c23b0d93c762b6b",
+        "type": "inject",
+        "name": "On",
+        "props": [
+            {
+                "p": "payload"
+            }
+        ],
+        "repeat": "",
+        "crontab": "",
+        "once": false,
+        "onceDelay": 0.1,
+        "topic": "",
+        "payload": "{\"on\":true}",
+        "payloadType": "json",
+        "x": 150,
+        "y": 40,
+        "wires": [
+            [
+                "7c23b0d9b3c54075"
+            ]
+        ]
+    },
+    {
+        "id": "7c23b0d9e8093742",
+        "type": "inject",
+        "name": "Off",
+        "props": [
+            {
+                "p": "payload"
+            }
+        ],
+        "repeat": "",
+        "crontab": "",
+        "once": false,
+        "onceDelay": 0.1,
+        "topic": "",
+        "payload": "{\"on\":false}",
+        "payloadType": "json",
+        "x": 150,
+        "y": 80,
+        "wires": [
+            [
+                "7c23b0d9b3c54075"
+            ]
+        ]
+    },
+    {
+        "id": "7c23b0d98ae488e8",
+        "type": "inject",
+        "name": "Volume 30",
+        "props": [
+            {
+                "p": "payload"
+            }
+        ],
+        "repeat": "",
+        "crontab": "",
+        "once": false,
+        "onceDelay": 0.1,
+        "topic": "",
+        "payload": "{\"volume\":30}",
+        "payloadType": "json",
+        "x": 150,
+        "y": 120,
+        "wires": [
+            [
+                "7c23b0d9b3c54075"
+            ]
+        ]
+    },
+    {
+        "devicename": "Speaker",
+        "roomhint": "",
+        "name": "",
+        "passthru": false,
+        "step": 5,
+        "topic": "",
+        "twofactor": "off",
+        "twofactorpin": "",
+        "filter": false,
+        "id": "7c23b0d9b3c54075",
+        "type": "noraf-speaker",
+        "x": 380,
+        "y": 100,
+        "wires": [
+            [
+                "7c23b0d9f5aec2b1"
+            ]
+        ],
+        "nora": "7c23b0d9cfg00000"
+    },
+    {
+        "id": "7c23b0d9f5aec2b1",
+        "type": "debug",
+        "name": "",
+        "active": true,
+        "tosidebar": true,
+        "console": false,
+        "tostatus": false,
+        "complete": "payload",
+        "targetType": "msg",
+        "statusVal": "",
+        "statusType": "auto",
+        "x": 600,
+        "y": 100,
+        "wires": []
+    },
+    {
+        "id": "7c23b0d9cfg00000",
+        "type": "noraf-config",
+        "name": "nora config",
+        "group": "",
+        "twofactor": "off",
+        "twofactorpin": "",
+        "localexecution": true,
+        "structure": "",
+        "storeStateInContext": false,
+        "disableValidationErrors": false,
+        "sendDeviceNameAndLocation": false
+    }
+]

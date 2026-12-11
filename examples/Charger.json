@@ -1,0 +1,127 @@
+[
+    {
+        "devicename": "Charger",
+        "roomhint": "",
+        "name": "",
+        "passthru": false,
+        "isRechargeable": true,
+        "queryOnlyEnergyStorage": false,
+        "energyStorageDistanceUnitForUX": "KILOMETERS",
+        "topic": "",
+        "twofactor": "off",
+        "twofactorpin": "",
+        "filter": false,
+        "asyncCmd": false,
+        "outputs": 1,
+        "id": "8f860300db496892",
+        "type": "noraf-charger",
+        "nora": "8f860300cfg00000",
+        "x": 830,
+        "y": 220,
+        "wires": [
+            [
+                "8f860300c916a5d0"
+            ]
+        ]
+    },
+    {
+        "id": "8f860300609de8f5",
+        "type": "inject",
+        "name": "Charging",
+        "props": [
+            {
+                "p": "payload"
+            }
+        ],
+        "repeat": "",
+        "crontab": "",
+        "once": false,
+        "onceDelay": 0.1,
+        "topic": "",
+        "payload": "{\"capacityRemaining\":[{\"rawValue\":75,\"unit\":\"PERCENTAGE\"}],\"isCharging\":true,\"isPluggedIn\":true,\"descriptiveCapacityRemaining\":\"MEDIUM\"}",
+        "payloadType": "json",
+        "x": 640,
+        "y": 180,
+        "wires": [
+            [
+                "8f860300db496892"
+            ]
+        ]
+    },
+    {
+        "id": "8f86030046614611",
+        "type": "inject",
+        "name": "Fully Charged",
+        "props": [
+            {
+                "p": "payload"
+            }
+        ],
+        "repeat": "",
+        "crontab": "",
+        "once": false,
+        "onceDelay": 0.1,
+        "topic": "",
+        "payload": "{\"capacityRemaining\":[{\"rawValue\":100,\"unit\":\"PERCENTAGE\"}],\"isCharging\":false,\"isPluggedIn\":true,\"descriptiveCapacityRemaining\":\"FULL\"}",
+        "payloadType": "json",
+        "x": 640,
+        "y": 220,
+        "wires": [
+            [
+                "8f860300db496892"
+            ]
+        ]
+    },
+    {
+        "id": "8f860300a83f364b",
+        "type": "inject",
+        "name": "Offline",
+        "props": [
+            {
+                "p": "payload"
+            }
+        ],
+        "repeat": "",
+        "crontab": "",
+        "once": false,
+        "onceDelay": 0.1,
+        "topic": "",
+        "payload": "{\"online\":false}",
+        "payloadType": "json",
+        "x": 640,
+        "y": 260,
+        "wires": [
+            [
+                "8f860300db496892"
+            ]
+        ]
+    },
+    {
+        "id": "8f860300c916a5d0",
+        "type": "debug",
+        "name": "",
+        "active": true,
+        "tosidebar": true,
+        "console": false,
+        "tostatus": false,
+        "complete": "false",
+        "statusVal": "",
+        "statusType": "auto",
+        "x": 1000,
+        "y": 220,
+        "wires": []
+    },
+    {
+        "id": "8f860300cfg00000",
+        "type": "noraf-config",
+        "name": "nora config",
+        "group": "",
+        "twofactor": "off",
+        "twofactorpin": "",
+        "localexecution": true,
+        "structure": "",
+        "storeStateInContext": false,
+        "disableValidationErrors": false,
+        "sendDeviceNameAndLocation": false
+    }
+]

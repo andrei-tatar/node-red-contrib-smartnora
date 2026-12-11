@@ -1,0 +1,186 @@
+[
+    {
+        "id": "ec384064d2bfa69e",
+        "type": "debug",
+        "name": "",
+        "active": true,
+        "tosidebar": true,
+        "console": false,
+        "tostatus": false,
+        "complete": "false",
+        "statusVal": "",
+        "statusType": "auto",
+        "x": 790,
+        "y": 320,
+        "wires": []
+    },
+    {
+        "devicename": "Fan",
+        "roomhint": "",
+        "name": "",
+        "passthru": false,
+        "percentcontrol": false,
+        "topic": "",
+        "twofactor": "off",
+        "twofactorpin": "",
+        "language": "en",
+        "speeds": [
+            {
+                "v": "low",
+                "n": "Low"
+            },
+            {
+                "v": "medium",
+                "n": "Medium"
+            },
+            {
+                "v": "high",
+                "n": "High"
+            }
+        ],
+        "filter": false,
+        "id": "ec384064c1ba4b23",
+        "type": "noraf-fan",
+        "nora": "ec384064cfg00000",
+        "x": 630,
+        "y": 320,
+        "wires": [
+            [
+                "ec384064d2bfa69e"
+            ]
+        ]
+    },
+    {
+        "id": "ec38406418ce8173",
+        "type": "inject",
+        "name": "low",
+        "props": [
+            {
+                "p": "payload"
+            }
+        ],
+        "repeat": "",
+        "crontab": "",
+        "once": false,
+        "onceDelay": 0.1,
+        "topic": "",
+        "payload": "{\"speed\":\"low\"}",
+        "payloadType": "json",
+        "x": 430,
+        "y": 240,
+        "wires": [
+            [
+                "ec384064c1ba4b23"
+            ]
+        ]
+    },
+    {
+        "id": "ec3840648403e4fa",
+        "type": "inject",
+        "name": "medium",
+        "props": [
+            {
+                "p": "payload"
+            }
+        ],
+        "repeat": "",
+        "crontab": "",
+        "once": false,
+        "onceDelay": 0.1,
+        "topic": "",
+        "payload": "{\"speed\":\"medium\"}",
+        "payloadType": "json",
+        "x": 430,
+        "y": 280,
+        "wires": [
+            [
+                "ec384064c1ba4b23"
+            ]
+        ]
+    },
+    {
+        "id": "ec384064b38265c6",
+        "type": "inject",
+        "name": "high",
+        "props": [
+            {
+                "p": "payload"
+            }
+        ],
+        "repeat": "",
+        "crontab": "",
+        "once": false,
+        "onceDelay": 0.1,
+        "topic": "",
+        "payload": "{\"speed\":\"high\"}",
+        "payloadType": "json",
+        "x": 430,
+        "y": 320,
+        "wires": [
+            [
+                "ec384064c1ba4b23"
+            ]
+        ]
+    },
+    {
+        "id": "ec384064e6ff2f63",
+        "type": "inject",
+        "name": "on",
+        "props": [
+            {
+                "p": "payload"
+            }
+        ],
+        "repeat": "",
+        "crontab": "",
+        "once": false,
+        "onceDelay": 0.1,
+        "topic": "",
+        "payload": "{\"on\":true}",
+        "payloadType": "json",
+        "x": 430,
+        "y": 380,
+        "wires": [
+            [
+                "ec384064c1ba4b23"
+            ]
+        ]
+    },
+    {
+        "id": "ec3840643bc290a3",
+        "type": "inject",
+        "name": "off",
+        "props": [
+            {
+                "p": "payload"
+            }
+        ],
+        "repeat": "",
+        "crontab": "",
+        "once": false,
+        "onceDelay": 0.1,
+        "topic": "",
+        "payload": "{\"on\":false}",
+        "payloadType": "json",
+        "x": 430,
+        "y": 420,
+        "wires": [
+            [
+                "ec384064c1ba4b23"
+            ]
+        ]
+    },
+    {
+        "id": "ec384064cfg00000",
+        "type": "noraf-config",
+        "name": "nora config",
+        "group": "",
+        "twofactor": "off",
+        "twofactorpin": "",
+        "localexecution": true,
+        "structure": "",
+        "storeStateInContext": false,
+        "disableValidationErrors": false,
+        "sendDeviceNameAndLocation": false
+    }
+]

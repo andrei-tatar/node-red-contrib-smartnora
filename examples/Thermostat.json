@@ -1,0 +1,153 @@
+[
+    {
+        "id": "dc5ba5ed4ba83085",
+        "type": "inject",
+        "name": "Heat",
+        "props": [
+            {
+                "p": "payload"
+            }
+        ],
+        "repeat": "",
+        "crontab": "",
+        "once": false,
+        "onceDelay": 0.1,
+        "topic": "",
+        "payload": "{\"mode\":\"heat\"}",
+        "payloadType": "json",
+        "x": 650,
+        "y": 100,
+        "wires": [
+            [
+                "dc5ba5ed9f696ca2"
+            ]
+        ]
+    },
+    {
+        "id": "dc5ba5ed5a61ad78",
+        "type": "inject",
+        "name": "Cool",
+        "props": [
+            {
+                "p": "payload"
+            }
+        ],
+        "repeat": "",
+        "crontab": "",
+        "once": false,
+        "onceDelay": 0.1,
+        "topic": "",
+        "payload": "{\"mode\":\"cool\"}",
+        "payloadType": "json",
+        "x": 650,
+        "y": 140,
+        "wires": [
+            [
+                "dc5ba5ed9f696ca2"
+            ]
+        ]
+    },
+    {
+        "id": "dc5ba5edc3bb2e28",
+        "type": "inject",
+        "name": "Offline",
+        "props": [
+            {
+                "p": "payload"
+            }
+        ],
+        "repeat": "",
+        "crontab": "",
+        "once": false,
+        "onceDelay": 0.1,
+        "topic": "",
+        "payload": "{\"online\":false}",
+        "payloadType": "json",
+        "x": 650,
+        "y": 180,
+        "wires": [
+            [
+                "dc5ba5ed9f696ca2"
+            ]
+        ]
+    },
+    {
+        "id": "dc5ba5edf68a67fa",
+        "type": "inject",
+        "name": "Online",
+        "props": [
+            {
+                "p": "payload"
+            }
+        ],
+        "repeat": "",
+        "crontab": "",
+        "once": false,
+        "onceDelay": 0.1,
+        "topic": "",
+        "payload": "{\"online\":true}",
+        "payloadType": "json",
+        "x": 650,
+        "y": 220,
+        "wires": [
+            [
+                "dc5ba5ed9f696ca2"
+            ]
+        ]
+    },
+    {
+        "id": "dc5ba5ed1f7e65e1",
+        "type": "debug",
+        "name": "",
+        "active": true,
+        "tosidebar": true,
+        "console": false,
+        "tostatus": false,
+        "complete": "false",
+        "statusVal": "",
+        "statusType": "auto",
+        "x": 1020,
+        "y": 160,
+        "wires": []
+    },
+    {
+        "devicename": "Thermostat",
+        "roomhint": "",
+        "name": "",
+        "modes": "off,heat,cool",
+        "unit": "C",
+        "rangeMin": "",
+        "rangeMax": "",
+        "topic": "",
+        "passthru": false,
+        "commandOnly": false,
+        "queryOnly": false,
+        "bufferRangeCelsius": 2,
+        "twofactor": "off",
+        "twofactorpin": "",
+        "filter": false,
+        "id": "dc5ba5ed9f696ca2",
+        "type": "noraf-thermostat",
+        "nora": "dc5ba5edcfg00000",
+        "x": 850,
+        "y": 160,
+        "wires": [
+            [
+                "dc5ba5ed1f7e65e1"
+            ]
+        ]
+    },
+    {
+        "id": "dc5ba5edcfg00000",
+        "type": "noraf-config",
+        "name": "nora config",
+        "group": "",
+        "twofactor": "off",
+        "twofactorpin": "",
+        "localexecution": true,
+        "structure": "",
+        "storeStateInContext": false,
+        "disableValidationErrors": false,
+        "sendDeviceNameAndLocation": false
+    }
+]

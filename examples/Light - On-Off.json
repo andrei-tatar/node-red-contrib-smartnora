@@ -1,20 +1,17 @@
 [
     {
-        "id": "43e4d3e7.b408bc",
-        "type": "noraf-light",
-        "z": "15d66f47.1c0181",
         "devicename": "Light",
         "lightcolor": false,
         "brightnesscontrol": false,
         "commandonlycolor": false,
         "turnonwhenbrightnesschanges": false,
         "passthru": false,
+        "errorifstateunchaged": false,
         "statepayload": false,
         "brightnessoverride": "",
         "roomhint": "",
         "name": "",
         "colortype": "rgb",
-        "nora": "c38ae3d9.b9765",
         "topic": "",
         "onvalue": "true",
         "onvalueType": "bool",
@@ -24,18 +21,21 @@
         "temperaturemax": "5500",
         "twofactor": "off",
         "twofactorpin": "",
+        "filter": false,
+        "id": "61de72da5156a7c8",
+        "type": "noraf-light",
+        "nora": "61de72dacfg00000",
         "x": 840,
         "y": 280,
         "wires": [
             [
-                "cfca929e.e531"
+                "61de72dac515a08a"
             ]
         ]
     },
     {
-        "id": "3fc16ca9.e4f834",
+        "id": "61de72dab645ca40",
         "type": "inject",
-        "z": "15d66f47.1c0181",
         "name": "On",
         "props": [
             {
@@ -53,14 +53,13 @@
         "y": 220,
         "wires": [
             [
-                "43e4d3e7.b408bc"
+                "61de72da5156a7c8"
             ]
         ]
     },
     {
-        "id": "9d02fb5b.39b7a8",
+        "id": "61de72da3585f1ab",
         "type": "inject",
-        "z": "15d66f47.1c0181",
         "name": "Off",
         "props": [
             {
@@ -78,14 +77,13 @@
         "y": 260,
         "wires": [
             [
-                "43e4d3e7.b408bc"
+                "61de72da5156a7c8"
             ]
         ]
     },
     {
-        "id": "26ba3509.cd2d3a",
+        "id": "61de72dabb422a76",
         "type": "inject",
-        "z": "15d66f47.1c0181",
         "name": "Offline",
         "props": [
             {
@@ -103,14 +101,13 @@
         "y": 300,
         "wires": [
             [
-                "43e4d3e7.b408bc"
+                "61de72da5156a7c8"
             ]
         ]
     },
     {
-        "id": "a62a9a3b.7de8d8",
+        "id": "61de72da14739ba0",
         "type": "inject",
-        "z": "15d66f47.1c0181",
         "name": "Online",
         "props": [
             {
@@ -128,14 +125,13 @@
         "y": 340,
         "wires": [
             [
-                "43e4d3e7.b408bc"
+                "61de72da5156a7c8"
             ]
         ]
     },
     {
-        "id": "cfca929e.e531",
+        "id": "61de72dac515a08a",
         "type": "debug",
-        "z": "15d66f47.1c0181",
         "name": "",
         "active": true,
         "tosidebar": true,
@@ -149,13 +145,16 @@
         "wires": []
     },
     {
-        "id": "c38ae3d9.b9765",
+        "id": "61de72dacfg00000",
         "type": "noraf-config",
-        "name": "Firebase [test group]",
-        "group": "test",
+        "name": "nora config",
+        "group": "",
         "twofactor": "off",
         "twofactorpin": "",
         "localexecution": true,
-        "structure": ""
+        "structure": "",
+        "storeStateInContext": false,
+        "disableValidationErrors": false,
+        "sendDeviceNameAndLocation": false
     }
 ]

@@ -1,0 +1,163 @@
+[
+    {
+        "id": "2ce6897392e45081",
+        "type": "inject",
+        "name": "On",
+        "props": [
+            {
+                "p": "payload"
+            }
+        ],
+        "repeat": "",
+        "crontab": "",
+        "once": false,
+        "onceDelay": 0.1,
+        "topic": "",
+        "payload": "{\"on\":true}",
+        "payloadType": "json",
+        "x": 150,
+        "y": 40,
+        "wires": [
+            [
+                "2ce689738b1fa77a"
+            ]
+        ]
+    },
+    {
+        "id": "2ce68973184c92f6",
+        "type": "inject",
+        "name": "Off",
+        "props": [
+            {
+                "p": "payload"
+            }
+        ],
+        "repeat": "",
+        "crontab": "",
+        "once": false,
+        "onceDelay": 0.1,
+        "topic": "",
+        "payload": "{\"on\":false}",
+        "payloadType": "json",
+        "x": 150,
+        "y": 80,
+        "wires": [
+            [
+                "2ce689738b1fa77a"
+            ]
+        ]
+    },
+    {
+        "id": "2ce68973be4ac5a7",
+        "type": "inject",
+        "name": "Speed: low",
+        "props": [
+            {
+                "p": "payload"
+            }
+        ],
+        "repeat": "",
+        "crontab": "",
+        "once": false,
+        "onceDelay": 0.1,
+        "topic": "",
+        "payload": "{\"speed\":\"low\"}",
+        "payloadType": "json",
+        "x": 150,
+        "y": 120,
+        "wires": [
+            [
+                "2ce689738b1fa77a"
+            ]
+        ]
+    },
+    {
+        "id": "2ce68973bb5dc54b",
+        "type": "inject",
+        "name": "Speed: high",
+        "props": [
+            {
+                "p": "payload"
+            }
+        ],
+        "repeat": "",
+        "crontab": "",
+        "once": false,
+        "onceDelay": 0.1,
+        "topic": "",
+        "payload": "{\"speed\":\"high\"}",
+        "payloadType": "json",
+        "x": 150,
+        "y": 160,
+        "wires": [
+            [
+                "2ce689738b1fa77a"
+            ]
+        ]
+    },
+    {
+        "devicename": "Air Purifier",
+        "roomhint": "",
+        "name": "",
+        "passthru": false,
+        "percentcontrol": false,
+        "topic": "",
+        "twofactor": "off",
+        "twofactorpin": "",
+        "language": "en",
+        "speeds": [
+            {
+                "v": "low",
+                "n": "Low"
+            },
+            {
+                "v": "medium",
+                "n": "Medium"
+            },
+            {
+                "v": "high",
+                "n": "High"
+            }
+        ],
+        "filter": false,
+        "id": "2ce689738b1fa77a",
+        "type": "noraf-airpurifier",
+        "x": 380,
+        "y": 120,
+        "wires": [
+            [
+                "2ce689738613ad87"
+            ]
+        ],
+        "nora": "2ce68973cfg00000"
+    },
+    {
+        "id": "2ce689738613ad87",
+        "type": "debug",
+        "name": "",
+        "active": true,
+        "tosidebar": true,
+        "console": false,
+        "tostatus": false,
+        "complete": "payload",
+        "targetType": "msg",
+        "statusVal": "",
+        "statusType": "auto",
+        "x": 600,
+        "y": 120,
+        "wires": []
+    },
+    {
+        "id": "2ce68973cfg00000",
+        "type": "noraf-config",
+        "name": "nora config",
+        "group": "",
+        "twofactor": "off",
+        "twofactorpin": "",
+        "localexecution": true,
+        "structure": "",
+        "storeStateInContext": false,
+        "disableValidationErrors": false,
+        "sendDeviceNameAndLocation": false
+    }
+]

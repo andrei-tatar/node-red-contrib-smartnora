@@ -1,0 +1,153 @@
+[
+    {
+        "devicename": "Outlet",
+        "roomhint": "",
+        "name": "",
+        "passthru": false,
+        "errorifstateunchaged": false,
+        "topic": "",
+        "onvalue": "true",
+        "onvalueType": "bool",
+        "offvalue": "false",
+        "offvalueType": "bool",
+        "twofactor": "off",
+        "twofactorpin": "",
+        "filter": false,
+        "asyncCmd": false,
+        "outputs": 1,
+        "id": "1c623faee52b7113",
+        "type": "noraf-outlet",
+        "nora": "1c623faecfg00000",
+        "x": 830,
+        "y": 220,
+        "wires": [
+            [
+                "1c623faeaeec477d"
+            ]
+        ]
+    },
+    {
+        "id": "1c623faedbf6952c",
+        "type": "inject",
+        "name": "On",
+        "props": [
+            {
+                "p": "payload"
+            }
+        ],
+        "repeat": "",
+        "crontab": "",
+        "once": false,
+        "onceDelay": 0.1,
+        "topic": "",
+        "payload": "true",
+        "payloadType": "bool",
+        "x": 630,
+        "y": 160,
+        "wires": [
+            [
+                "1c623faee52b7113"
+            ]
+        ]
+    },
+    {
+        "id": "1c623faede73ed58",
+        "type": "inject",
+        "name": "Off",
+        "props": [
+            {
+                "p": "payload"
+            }
+        ],
+        "repeat": "",
+        "crontab": "",
+        "once": false,
+        "onceDelay": 0.1,
+        "topic": "",
+        "payload": "false",
+        "payloadType": "bool",
+        "x": 630,
+        "y": 200,
+        "wires": [
+            [
+                "1c623faee52b7113"
+            ]
+        ]
+    },
+    {
+        "id": "1c623fae4bdfb462",
+        "type": "inject",
+        "name": "Offline",
+        "props": [
+            {
+                "p": "payload"
+            }
+        ],
+        "repeat": "",
+        "crontab": "",
+        "once": false,
+        "onceDelay": 0.1,
+        "topic": "",
+        "payload": "{\"online\":false}",
+        "payloadType": "json",
+        "x": 630,
+        "y": 240,
+        "wires": [
+            [
+                "1c623faee52b7113"
+            ]
+        ]
+    },
+    {
+        "id": "1c623fae7a83cbdd",
+        "type": "inject",
+        "name": "Online",
+        "props": [
+            {
+                "p": "payload"
+            }
+        ],
+        "repeat": "",
+        "crontab": "",
+        "once": false,
+        "onceDelay": 0.1,
+        "topic": "",
+        "payload": "{\"online\":true}",
+        "payloadType": "json",
+        "x": 630,
+        "y": 280,
+        "wires": [
+            [
+                "1c623faee52b7113"
+            ]
+        ]
+    },
+    {
+        "id": "1c623faeaeec477d",
+        "type": "debug",
+        "name": "",
+        "active": true,
+        "tosidebar": true,
+        "console": false,
+        "tostatus": false,
+        "complete": "false",
+        "statusVal": "",
+        "statusType": "auto",
+        "x": 1000,
+        "y": 220,
+        "wires": []
+    },
+    {
+        "id": "1c623faecfg00000",
+        "type": "noraf-config",
+        "name": "nora config",
+        "group": "",
+        "twofactor": "off",
+        "twofactorpin": "",
+        "localexecution": true,
+        "structure": "",
+        "storeStateInContext": false,
+        "disableValidationErrors": false,
+        "sendDeviceNameAndLocation": false
+    }
+]

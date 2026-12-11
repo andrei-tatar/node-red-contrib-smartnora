@@ -1,0 +1,258 @@
+[
+    {
+        "id": "fd0dd8627b9fd567",
+        "type": "inject",
+        "name": "On",
+        "props": [
+            {
+                "p": "payload"
+            }
+        ],
+        "repeat": "",
+        "crontab": "",
+        "once": false,
+        "onceDelay": 0.1,
+        "topic": "",
+        "payload": "{\"on\":true}",
+        "payloadType": "json",
+        "x": 150,
+        "y": 40,
+        "wires": [
+            [
+                "fd0dd862a14c83b7"
+            ]
+        ]
+    },
+    {
+        "id": "fd0dd8628b627ff0",
+        "type": "inject",
+        "name": "Off",
+        "props": [
+            {
+                "p": "payload"
+            }
+        ],
+        "repeat": "",
+        "crontab": "",
+        "once": false,
+        "onceDelay": 0.1,
+        "topic": "",
+        "payload": "{\"on\":false}",
+        "payloadType": "json",
+        "x": 150,
+        "y": 80,
+        "wires": [
+            [
+                "fd0dd862a14c83b7"
+            ]
+        ]
+    },
+    {
+        "id": "fd0dd86219067b51",
+        "type": "inject",
+        "name": "Volume 30",
+        "props": [
+            {
+                "p": "payload"
+            }
+        ],
+        "repeat": "",
+        "crontab": "",
+        "once": false,
+        "onceDelay": 0.1,
+        "topic": "",
+        "payload": "{\"volume\":30}",
+        "payloadType": "json",
+        "x": 150,
+        "y": 120,
+        "wires": [
+            [
+                "fd0dd862a14c83b7"
+            ]
+        ]
+    },
+    {
+        "id": "fd0dd86254f0071d",
+        "type": "inject",
+        "name": "Mute",
+        "props": [
+            {
+                "p": "payload"
+            }
+        ],
+        "repeat": "",
+        "crontab": "",
+        "once": false,
+        "onceDelay": 0.1,
+        "topic": "",
+        "payload": "{\"mute\":true}",
+        "payloadType": "json",
+        "x": 150,
+        "y": 160,
+        "wires": [
+            [
+                "fd0dd862a14c83b7"
+            ]
+        ]
+    },
+    {
+        "id": "fd0dd862832e2222",
+        "type": "inject",
+        "name": "Playing",
+        "props": [
+            {
+                "p": "payload"
+            }
+        ],
+        "repeat": "",
+        "crontab": "",
+        "once": false,
+        "onceDelay": 0.1,
+        "topic": "",
+        "payload": "{\"activity\":\"ACTIVE\",\"playback\":\"PLAYING\"}",
+        "payloadType": "json",
+        "x": 150,
+        "y": 200,
+        "wires": [
+            [
+                "fd0dd862a14c83b7"
+            ]
+        ]
+    },
+    {
+        "id": "fd0dd86253d1ffc9",
+        "type": "inject",
+        "name": "Input: hdmi 2",
+        "props": [
+            {
+                "p": "payload"
+            }
+        ],
+        "repeat": "",
+        "crontab": "",
+        "once": false,
+        "onceDelay": 0.1,
+        "topic": "",
+        "payload": "{\"input\":\"hdmi-2\"}",
+        "payloadType": "json",
+        "x": 150,
+        "y": 240,
+        "wires": [
+            [
+                "fd0dd862a14c83b7"
+            ]
+        ]
+    },
+    {
+        "devicename": "TV",
+        "roomhint": "",
+        "name": "",
+        "topic": "",
+        "passthru": false,
+        "twofactor": "off",
+        "twofactorpin": "",
+        "filter": false,
+        "deviceType": "TV",
+        "supportOnOff": true,
+        "supportVolume": true,
+        "volumeCanMuteAndUnmute": true,
+        "supportMediaState": true,
+        "supportActivityState": true,
+        "supportPlaybackState": true,
+        "supportTransportControl": false,
+        "transportControlCommands": [
+            "PAUSE",
+            "RESUME",
+            "STOP"
+        ],
+        "supportInputSelector": true,
+        "language": "en",
+        "mediaInputs": [
+            {
+                "v": "hdmi-1",
+                "n": "hdmi 1,1st hdmi,TV",
+                "d": true
+            },
+            {
+                "v": "hdmi-2",
+                "n": "hdmi 2,2nd hdmi,PlayStation",
+                "d": false
+            }
+        ],
+        "supportAppSelector": false,
+        "appsLanguage": "en",
+        "mediaApps": [
+            {
+                "v": "netflix",
+                "n": "Netflix",
+                "d": false
+            },
+            {
+                "v": "youtube",
+                "n": "Youtube",
+                "d": false
+            }
+        ],
+        "supportChannel": false,
+        "mediaChannels": [
+            {
+                "k": "ch-1",
+                "n": "CNN,channel 1",
+                "i": "1"
+            },
+            {
+                "k": "ch-2",
+                "n": "Fox,channel 2",
+                "i": "2"
+            }
+        ],
+        "errorifstateunchaged": false,
+        "asyncCmdOnOff": false,
+        "asyncCmdVolume": false,
+        "asyncCmdTransportControl": false,
+        "asyncCmdInputSelector": false,
+        "asyncCmdAppSelector": false,
+        "asyncCmdChannel": false,
+        "outputs": 2,
+        "id": "fd0dd862a14c83b7",
+        "type": "noraf-media",
+        "x": 380,
+        "y": 160,
+        "wires": [
+            [
+                "fd0dd8628ca5c565"
+            ],
+            []
+        ],
+        "nora": "fd0dd862cfg00000"
+    },
+    {
+        "id": "fd0dd8628ca5c565",
+        "type": "debug",
+        "name": "",
+        "active": true,
+        "tosidebar": true,
+        "console": false,
+        "tostatus": false,
+        "complete": "payload",
+        "targetType": "msg",
+        "statusVal": "",
+        "statusType": "auto",
+        "x": 600,
+        "y": 160,
+        "wires": []
+    },
+    {
+        "id": "fd0dd862cfg00000",
+        "type": "noraf-config",
+        "name": "nora config",
+        "group": "",
+        "twofactor": "off",
+        "twofactorpin": "",
+        "localexecution": true,
+        "structure": "",
+        "storeStateInContext": false,
+        "disableValidationErrors": false,
+        "sendDeviceNameAndLocation": false
+    }
+]
