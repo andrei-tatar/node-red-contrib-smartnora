@@ -47,7 +47,7 @@
   "author": "Andrei Tatar",
   "license": "ISC",
   "node-red": {
-    "version": ">=1.0.0",
+    "version": ">=4.0.0",
     "nodes": {
       "noraf-ac": "build/nodes/nora-ac.js",
       "noraf-airpurifier": "build/nodes/nora-airpurifier.js",
