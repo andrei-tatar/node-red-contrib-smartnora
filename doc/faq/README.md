@@ -1,52 +1,72 @@
-## How can I migrate from the old NORA service
-Unfortunately it's a manual process as this is a completely new service.
-All the nodes in Smart NORA are backwards compatible with the old NORA nodes so just copying over the settings from each of the old nodes should do the trick.
+# Frequently asked questions
 
-The main difference in the new version is that the only accepted signin method is email + password and there is no more token copied from the main page.
+Answers to the things people run into most. New here? Start with the [setup guide](../setup/README.md).
 
-## Some devices show no status in Google Home app and can only be controlled using voice
-The widget that shows up for a device type in the Google Home application is not under our control. The Google Home application is developed and maintained by the team over at Google and we have no way of changing its behaviour. 
+> These answers are also on the website: https://smart-nora.eu/faq
 
-Also, devices that have secondary verification enabled can not be controlled via the touch interface of the Google Home application, only via voice.
+- [Some devices show no status in the Google Home app and only work by voice](#some-devices-show-no-status-in-the-google-home-app-and-only-work-by-voice)
+- [My garage door or lock doesn't show up in Google Home](#my-garage-door-or-lock-doesnt-show-up-in-google-home)
+- [I have ghost or duplicate devices in Google Home](#i-have-ghost-or-duplicate-devices-in-google-home)
+- [I can't link Google Home — it sends me back to the list of services](#i-cant-link-google-home--it-sends-me-back-to-the-list-of-services)
+- [How does local execution work?](#how-does-local-execution-work)
+- [How can I tell if local execution is working?](#how-can-i-tell-if-local-execution-is-working)
+- [How do I move from the old NORA service?](#how-do-i-move-from-the-old-nora-service)
 
-[Here is the official list of touch support for Google Home devices](https://developers.google.com/assistant/smarthome/develop/touch-controls)
+## Some devices show no status in the Google Home app and only work by voice
 
-## My Garage/Lock device is not showing up in Google Home
-Google requested all Garage/Lock devices should require pin secondary verification setup for security reasons. If you have the latest `node-red-contrib-smartnora` package, the error should be visible under the node.
+The controls the Google Home app shows for each device type are designed by Google, and we can't change them. Google publishes [which device types have touch controls](https://developers.google.com/assistant/smarthome/develop/touch-controls).
 
-<img src="./missing_2fa.png">
+Devices with two-factor (secondary verification) enabled can't be controlled from the app's touch controls at all, only by voice. You can always control every device from the [Smart NORA dashboard](https://smart-nora.eu/my-nora).
 
-In a future release there will be a checkbox in the node-red UI to opt-out of this security restriction once the user acknowledges the security risks.
+## My garage door or lock doesn't show up in Google Home
 
-## I have ghost devices in my Google Home application
-This can happen if you use/change the group name in the Smart NORA configuration node. The group name is intended to be used if you have multiple instances of Node RED connected to the same Smart NORA account.
+Google requires a PIN for garage doors and locks, for security. Until you set one, the device isn't synced and the node shows an error underneath it:
 
-If you change the group name, Smart NORA has no way of knowing if the group was actually deleted or the device that was using the old name just went offline.
+<img src="./missing-2fa.png" width="283" alt="A Garage Door node with the status: Device must have 2FA pin">
 
-In order to delete the unused groups, just head over to [Smart NORA](https://smart-nora.eu/my-nora), login and you will be able to see all the groups synced on your account. Here you can delete the groups you don't want to use. This will trigger a resync with Google Home.
-<img src="./delete_group.png">
+Open the node's configuration, set **Two Factor** to **Pin**, enter a PIN and deploy. Google will ask for that PIN whenever you open or unlock the device by voice.
 
+## I have ghost or duplicate devices in Google Home
 
-## I can't link to Google. Each time I try to link, I just get redirected back to Add device page
-Not sure exactly why this happens but it seems to happen when there are no devices to sync in node-red. Please make sure you define at least one device before trying to link with Google Home.
+Each Node-RED instance syncs its devices as a **group**, named by the **Group** setting of the Smart NORA configuration node — or, when that's empty, by the configuration node's id. If you change the group name, or replace the configuration node, the devices are synced again under a new group. Smart NORA can't tell whether the old group was removed or that Node-RED is just offline, so its devices stay.
 
-## How does local execution work
-In order for local execution to work you need to have a Google Home [compatible device](https://developers.google.com/assistant/smarthome/concepts/local#supported-devices) in the same network as the node-red instance you're running Smart NORA. The Google Home device(s) will load a local execution application that broadcasts UDP messages in order to discover any Smart NORA instances running locally and send commands to them.
+To clean up, open [Groups](https://smart-nora.eu/my-nora/groups) in your account and delete the groups you no longer use. Google Home is resynced straight away.
 
-The ports used are:
-- 6988 - used to broadcast the discovery packet from Google Home
-- 6989 - used by node-red to reply to the discovery packet
-- 6987 - used to send commands from Google Home to Smart NORA
+<img src="./delete-group.png" width="620" alt="The Groups page showing a group with its device count, status and a Delete group button">
 
-## How can I check if local execution is working
-Devices that receive commands using the local execution path will have a blue status color (starting with version 1.0.3), like in the image below. Keep in mind not all devices support local execution (devices that require secondary verification, garage door, lock/unlock).
+## I can't link Google Home — it sends me back to the list of services
 
-It might take a few hours after linking until the Google Home devices start using the local execution scripts.
+This happens when your account has no devices yet. Add at least one Smart NORA node in Node-RED, deploy it, check it appears in your [dashboard](https://smart-nora.eu/my-nora), then link again.
 
-<img src="./local_execution.png">
+## How does local execution work?
 
-Furthermore, you can enable `trace` level logging in node-red which will reveal extra information about local execution in the node red logs like:
+With local execution, Google speakers and displays on your network send commands straight to Node-RED, without going through the cloud. It's faster, and keeps working when the internet connection is slow.
+
+It needs a [compatible Google device](https://developers.google.com/assistant/smarthome/concepts/local#supported-devices) on the same network as Node-RED, and **Local execution support** turned on in the Smart NORA configuration node (it's on by default). The Google device loads a small app that looks for Smart NORA on your network and sends commands to it. These ports must be reachable between them:
+
+- **6988** (UDP) — discovery broadcast from the Google device
+- **6989** (UDP) — Node-RED's reply to the discovery
+- **6987** (TCP) — commands from the Google device to Node-RED
+
+Garage doors, locks, sensors, security systems and any device with two-factor enabled always go through the cloud.
+
+## How can I tell if local execution is working?
+
+Look at the status dot under the node: it turns **blue** once the device has received a command over the local network since Node-RED started. Devices that only got commands through the cloud stay **green**.
+
+<img src="./local-execution.png" width="400" alt="Smart NORA light nodes, some with a blue status dot (local) and some with a green one (cloud)">
+
+Not every command goes local: Google decides, and after you set it up it can take a few hours before local execution starts.
+
+For more detail, set Node-RED's log level to `trace` in its `settings.js` and look for lines like:
+
 ```
-21 Apr 10:25:10 - [trace] [nora][local-execution] Received discovery packet, sending reply
-21 Apr 10:44:53 - [trace] [nora][local-execution] Executing action.devices.commands.OnOff - device: group|id
+[nora][local-execution] Received discovery packet, sending reply
+[nora][local-execution] Executing action.devices.commands.OnOff - device: <group>|<id>
 ```
+
+## How do I move from the old NORA service?
+
+Smart NORA is a separate service, so moving over is manual: install `node-red-contrib-smartnora` as described in the [setup guide](../setup/README.md) and copy the settings of each old node into the new one — the nodes work the same way.
+
+There is no token to copy any more: the configuration node connects to your account with its **Login** button.

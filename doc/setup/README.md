@@ -1,49 +1,76 @@
-## Node-RED (*These steps need to happen only once*)
+# Setup guide
 
-1. Open your node-red instance and install `node-red-contrib-smartnora`. You can do this by clicking the hamburger menu in the top-right corner and select `Manage palette`, select `Install`, type `node-red-contrib-smartnora` and click the install button.
+From a fresh Node-RED install to saying "Hey Google" in about ten minutes.
 
-<img src="./1_pallete.png" width=350>
-<img src="./2_pallete_install.png" width=500>
+> This guide is also on the website: https://smart-nora.eu/guide
 
-2. After installation is complete a new set of nodes shoud appear under nora category
+## Before you start
 
-<img src="./3_new_nodes.png" width=200>
+You will need:
 
-## Create a Smart NORA account (*These steps need to happen only once*)
+- A running [Node-RED](https://nodered.org/docs/getting-started/) instance (Node.js 20 or newer).
+- The **Google Home** app on your phone, signed in to the Google account you use with your speakers and displays.
+- A Smart NORA account. It's free for up to 5 devices; you'll create it in step 2.
 
-1. Go to [Smart NORA homepage](https://smart-nora.eu/)
-2. Create an account using your email address and a password
-3. Verify your email address by clicking the link in the email
+## 1. Install the nodes
 
-## Create/Adapt a Node-RED flow
+In the Node-RED editor, open the main menu (top right) and choose **Manage palette**.
 
-1. Create a new flow (or open the existing one you want to use) and add the Smart NORA nodes you plan to use. Each Smart NORA node will correspond to a Google Home device. In this case we are going to use a light node.
+<img src="./palette-menu.png" width="300" alt="Node-RED main menu with Manage palette highlighted">
 
-<img src="./4_flow.png" width=400>
+Switch to the **Install** tab, search for `smartnora` and click **install** next to **node-red-contrib-smartnora**.
 
-2. Edit the light node. Add a new nora-config (configs can be reused between multiple nora devices) in which you need to enter your credentials (email/password) used when you created your Smart NORA account. The `Group` is used if you want to use multiple connections to the same Smart NORA account (if you use multiple Node-RED instances - **leave it blank if you don't plan on using multiple instances**).
+<img src="./palette-install.png" width="560" alt="The Install tab of the palette manager showing node-red-contrib-smartnora">
 
-<img src="./5_edit_node.png" width=800>
+Once installed, the Smart NORA nodes appear in the palette under the **nora** category — one node per device type: lights, switches, outlets, blinds, thermostats, sensors, locks and more.
 
-3. Deploy your flow
+<img src="./palette-nora-nodes.png" width="180" alt="The nora category in the Node-RED palette">
 
-### Link to Google Home (*These steps need to happen only once*)
-Once you have **at least one** Smart NORA device you can link your Google Home to Smart NORA
+Prefer the command line? Run `npm install node-red-contrib-smartnora` in your Node-RED user directory (usually `~/.node-red`) and restart Node-RED.
 
-1. Open your Google Home and click Add
+## 2. Create an account
 
-<img src="./6_ghome_open.jpg" width=300>
+Go to the [sign-in page](https://smart-nora.eu/my-nora/login) and continue with Google or GitHub, or sign up with an email and password. If you sign up with email, open the verification link we send you before continuing.
 
-2. In the `Add and manage` screen, select `Set up device`.
+You don't need to type these credentials into Node-RED — you'll link it to your account with one click in the next step.
 
-<img src="./7_ghome_add.jpg" width=300>
+## 3. Add devices to a flow
 
-3. Select `Have something already set up?`
+Drag a Smart NORA node into a flow — for example a **light** — and wire it to whatever actually drives your device. Commands from Google arrive on the node's output; send the device's real state to its input to keep Google Home in sync.
 
-<img src="./8_ghome_setup.jpg" width=300>
+<img src="./flow.png" width="400" alt="A Node-RED flow with five Smart NORA light nodes, each showing its state under the node">
 
-4. Select `Smart NORA` (in this image it's already linked) and login again with the account you created on the Smart NORA homepage.
+Double-click the node to edit it and click the **+** button next to **Config** to create a connection. In the configuration panel click **Login**: a Smart NORA window opens (sign in if asked) and asks you to confirm the link.
 
-<img src="./9_ghome_manage.jpg" width=300>
+<img src="./link-account.png" width="400" alt="The Smart NORA window asking to link the Node-RED instance to the account">
 
-The devices setup in Node-RED will sync with your Google Home and now you are able to control them via voice/routines/etc.
+Click **Link account**. The window closes and your email shows up in the configuration panel.
+
+<img src="./config-node.png" width="400" alt="The nora config node editor with the email filled in after logging in">
+
+The other settings are optional:
+
+- **Home name** — the Google Home home your devices should go into, if you have more than one.
+- **Group** — only needed when several Node-RED instances use the same account: give each one a different group. Left empty, the configuration node's id is used, so keep the same configuration node (or set a group) to avoid duplicate devices.
+- **Two Factor** — ask Google to confirm, or to ask for a PIN, before running commands on these devices. Locks and garage doors require a PIN.
+- **Local execution support** — lets Google speakers on your network send commands straight to Node-RED. See the [FAQ](../faq/README.md#how-does-local-execution-work).
+
+Click **Update**, then **Done**, and **Deploy**. A green dot under the node means the device is synced. It now shows up in your [Smart NORA dashboard](https://smart-nora.eu/my-nora).
+
+## 4. Link Google Home
+
+Linking needs at least one deployed device, otherwise Google sends you back to the list of services.
+
+1. Open the **Google Home** app and go to the **Devices** tab.
+2. Tap **Add**, then **Works with Google Home**.
+3. Search for **Smart NORA** and select it.
+4. Sign in with the same account you used in step 2 and tap **Link account**.
+
+Your devices appear in Google Home after a few seconds. From now on, devices you add, rename or remove in Node-RED are synced automatically.
+
+## What next
+
+- Try it: "Hey Google, turn on the office light".
+- Control everything from the [dashboard](https://smart-nora.eu/my-nora), and install it as an app on your phone.
+- Every node type is documented in detail in [doc/nodes](../nodes).
+- Stuck? Check the [FAQ](../faq/README.md) or ask in the [community](https://github.com/andrei-tatar/node-red-contrib-smartnora/discussions).
