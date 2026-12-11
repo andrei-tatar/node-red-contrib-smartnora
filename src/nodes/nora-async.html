@@ -25,5 +25,16 @@
 </script>
 
 <script type="text/x-red" data-help-name="noraf-async">
-
+<p>
+    Sends the result of an <strong>async command</strong> back to Smart NORA. Wire the second output of a node with
+    <code>Async command execution</code> enabled through your flow into this node.
+</p>
+<p>
+    Keep <code>msg._asyncCommandId</code> intact and set <code>msg.payload</code> to either
+    <code>{ state: { ... } }</code> with the new device state, or <code>{ errorCode: '...' }</code> to report an error.
+    The response must arrive within 1.5 seconds, otherwise the device is reported offline.
+</p>
+<p>
+    <a href="https://github.com/andrei-tatar/node-red-contrib-smartnora/blob/master/doc/nodes/async.md">https://github.com/andrei-tatar/node-red-contrib-smartnora/blob/master/doc/nodes/async.md</a>
+</p>
 </script>
