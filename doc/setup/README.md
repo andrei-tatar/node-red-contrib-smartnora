@@ -8,7 +8,7 @@ From a fresh Node-RED install to saying "Hey Google" in about ten minutes.
 
 You will need:
 
-- A running [Node-RED](https://nodered.org/docs/getting-started/) instance (Node.js 22 or newer).
+- [Node-RED](https://nodered.org/docs/getting-started/) 4 or newer, running on Node.js 22 or newer.
 - The **Google Home** app on your phone, signed in to the Google account you use with your speakers and displays.
 - A Smart NORA account. It's free for up to 5 devices; you'll create it in step 2.
 
