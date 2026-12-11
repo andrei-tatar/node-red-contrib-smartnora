@@ -1,6 +1,6 @@
 ## Thermostat
 
-Represents a [Google Home Thermostat](https://developers.google.com/assistant/smarthome/guides/thermostat) device.
+Represents a [Google Home Thermostat](https://developers.home.google.com/cloud-to-cloud/guides/thermostat) device.
 
 Node attributes:
 - [Common](../common.md)

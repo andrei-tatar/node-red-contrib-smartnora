@@ -1,6 +1,8 @@
-## Asynchronous command exection
+## Asynchronous command execution
 
-**This feature is experimental and only enabled right now for switch/outlet nodes. Be aware that it might have breaking changes in the upcoming releases**
+**This feature is experimental. Be aware that it might have breaking changes in the upcoming releases.**
+
+It is available on the switch, outlet, charger, camera, security system and sprinkler nodes, and per trait on the media node. Check `Async command execution` on the node to enable it: the node then gets a second output with the commands to handle.
 
 This feature allows the replacement of the regular NORA command handlers with user defined command handlers. Right now a command is handled in the following way:
 
@@ -13,7 +15,7 @@ Async command execution allows to replace point 2 with a Node-RED flow.
 
 **Important Notes**:
 
-- the timeout period from when a command handler begins until a response is awaited is 1500 msec. If more time passes, NORA responds to google that the device is not available (offline)
+- the command handler has 1500 msec to send its response. If more time passes, NORA responds to google that the device is not available (offline)
 - when sending a message to the async `response` node, make sure to preserve the `msg._asyncCommandId` property. It's used to correlate the async response with the request
 
 ## Example flows:

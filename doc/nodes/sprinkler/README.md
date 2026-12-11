@@ -1,15 +1,16 @@
 ## Sprinkler
 
-Represents a [Google Home Sprinkler](https://developers.google.com/assistant/smarthome/guides/sprinkler) device.
+Represents a [Google Home Sprinkler](https://developers.home.google.com/cloud-to-cloud/guides/sprinkler) device.
 
 Node attributes:
 - [Common](../common.md)
-- `Start/Stop` - when checked, enables support for the [start/stop trait](https://developers.google.com/assistant/smarthome/traits/startstop)
+- `Start/Stop` - when checked, enables support for the [start/stop trait](https://developers.home.google.com/cloud-to-cloud/traits/startstop)
     - `Pausable` - Indicates whether the device can be paused during operation.
     - `Zones` - Indicates supported zone names. Strings should be localized as set by the user. This list is not exclusive; users can report any names they want.
-- `Timer` - when checked, enables support for the [timer trait](https://developers.google.com/assistant/smarthome/traits/timer)
+- `Timer` - when checked, enables support for the [timer trait](https://developers.home.google.com/cloud-to-cloud/traits/timer)
 
-    - `Mode` - Indicates if the device supports using one-way (true) or two-way (false) communication. Select `command only` if the device cannot respond to a QUERY intent or Report State for this trait.
+    - `Mode` - `command & query` if the device can report the timer state, or `command only` if it can only receive timer commands.
+    - `Max Time (secs)` - the longest timer the device supports, in seconds.
 
 
 Input/output payload is an object with the following properties:

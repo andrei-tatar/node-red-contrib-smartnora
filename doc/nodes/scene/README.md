@@ -1,6 +1,6 @@
 ## Scene
 
-Represents a [Google Home Scene](https://developers.google.com/assistant/smarthome/guides/scene) device.
+Represents a [Google Home Scene](https://developers.home.google.com/cloud-to-cloud/guides/scene) device.
 
 Node attributes:
 - [Common](../common.md)

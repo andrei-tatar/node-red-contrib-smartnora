@@ -1,14 +1,14 @@
 ## Vacuum
 
-Represents a [Google Home Vacuum](https://developers.google.com/assistant/smarthome/guides/vacuum) device.
+Represents a [Google Home Vacuum](https://developers.home.google.com/cloud-to-cloud/guides/vacuum) device.
 
 Node attributes:
 - [Common](../common.md)
-- [`Start / Stop`](https://developers.google.com/assistant/smarthome/traits/startstop)
+- [`Start / Stop`](https://developers.home.google.com/cloud-to-cloud/traits/startstop)
   - `Pausable` - allows the device to be paused
-- [`On / Off`](https://developers.google.com/assistant/smarthome/traits/onoff) - if checked, will support on/off.
+- [`On / Off`](https://developers.home.google.com/cloud-to-cloud/traits/onoff) - if checked, will support on/off.
   - `Mode` - `Command Only`, `Query Only`, or both `Command & Query`
-- [`Dock trait support`](https://developers.google.com/assistant/smarthome/traits/dock) - if checked, will support the dock trait
+- [`Dock trait support`](https://developers.home.google.com/cloud-to-cloud/traits/dock) - if checked, will support the dock trait
   - ` If dock state doesn't change via voice, warn user` - if checked, the assistant will warn if the device is docked or not
 
 Input/output message format

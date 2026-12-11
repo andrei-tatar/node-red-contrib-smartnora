@@ -1,6 +1,6 @@
 ## Blinds
 
-Represents a [Google Home Blinds](https://developers.google.com/assistant/smarthome/guides/blinds) device.
+Represents a [Google Home Blinds](https://developers.home.google.com/cloud-to-cloud/guides/blinds) device.
 
 Node attributes:
 - [Common](../common.md)

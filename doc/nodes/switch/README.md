@@ -1,6 +1,6 @@
 ## Switch
 
-Represents a [Google Home Switch](https://developers.google.com/assistant/smarthome/guides/switch) device.
+Represents a [Google Home Switch](https://developers.home.google.com/cloud-to-cloud/guides/switch) device.
 
 Node attributes:
 - [Common](../common.md)
@@ -8,10 +8,10 @@ Node attributes:
 - `On Payload` - message type and value used when the switch is on
 - `Off Payload` - message type and value used when the switch is off
 
-Input/output payload will be an object that follow the payload defined in the attributes.
+Input/output payload will be an object that follows the payload defined in the attributes.
 
 **Note:** you can also send messages with the state properties to the input of the node:
-- `on` - boolean, deafult: false - indicates if the switch is on
+- `on` - boolean, default: false - indicates if the switch is on
 - `online` - boolean, default: true
 
 Example flow:

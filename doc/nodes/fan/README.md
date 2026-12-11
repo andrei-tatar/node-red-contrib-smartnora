@@ -1,13 +1,13 @@
 ## Fan
 
-Represents a [Google Home Fan](https://developers.google.com/assistant/smarthome/guides/fan) device.
+Represents a [Google Home Fan](https://developers.home.google.com/cloud-to-cloud/guides/fan) device.
 
 Node attributes:
 - [Common](../common.md)
 - `Control speed using percentage` - if checked, then the fan speed will be controlled using a percentage (0 - 100), otherwise speed modes need to be defined.
 - `Language` - [if not using percentage] - language in which the speed modes are defined.
 - `Speeds` - [if not using percentage] - list of predefined speed modes the fan will use:
-  - `value` [left input] - the string value used in payload to indentify this speed mode
+  - `value` [left input] - the string value used in payload to identify this speed mode
   - `name` [right input] - comma separated list of words in the selected language that will help Google Assistant identify this speed mode
 
 Input/output payload is an object with the following properties:

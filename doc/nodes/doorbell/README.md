@@ -1,6 +1,6 @@
 ## Doorbell
 
-Represents a [Google Home Doorbell](https://developers.google.com/assistant/smarthome/guides/doorbell) device.
+Represents a [Google Home Doorbell](https://developers.home.google.com/cloud-to-cloud/guides/doorbell) device.
 
 Node attributes:
 - [Common](../common.md)

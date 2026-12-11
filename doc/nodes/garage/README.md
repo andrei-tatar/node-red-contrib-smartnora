@@ -1,6 +1,6 @@
 ## Garage door
 
-Represents a [Google Home Garage door](https://developers.google.com/assistant/smarthome/guides/garage) device.
+Represents a [Google Home Garage door](https://developers.home.google.com/cloud-to-cloud/guides/garage) device.
 
 Node attributes:
 - [Common](../common.md)

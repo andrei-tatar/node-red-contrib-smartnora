@@ -1,6 +1,6 @@
 ## Camera
 
-Represents a [Google Home Camera](https://developers.google.com/assistant/smarthome/guides/camera) device.
+Represents a [Google Home Camera](https://developers.home.google.com/cloud-to-cloud/guides/camera) device.
 
 Node attributes:
 - [Common](../common.md)

@@ -1,6 +1,6 @@
 ## Light
 
-Represents a [Google Home Light](https://developers.google.com/assistant/smarthome/guides/light) device.
+Represents a [Google Home Light](https://developers.home.google.com/cloud-to-cloud/guides/light) device.
 
 ### Node attributes:
 - [Common](../common.md)
@@ -12,7 +12,8 @@ Represents a [Google Home Light](https://developers.google.com/assistant/smartho
 - `Color support` - will enable the color support for the light. When this mode is used the payload is always an object with the light state. 3 color modes are supported:
   - RGB
   - HSV
-  - Temperature
+  - Temperature - set `Min temperature (K)` and `Max temperature (K)` to the range the light supports (default 2700 - 5500)
+- `Command only color support` - check if the light can receive color commands but can't report its current color
 - `On Payload` - the payload sent/received when the light is on (only if brightness/color is not used).
 - `Off Payload` - the payload sent/received when the light is off (only if brightness/color is not used).
 

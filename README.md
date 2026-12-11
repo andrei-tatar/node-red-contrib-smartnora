@@ -16,11 +16,11 @@ This module provides a set of nodes in Node-RED for Google smart home Action int
 
 ## Smart NORA is NOT
 - a way to directly interface to your devices added to Google Home. If you already have devices linked to your Google Home from other providers, there is no way for NORA to control them. This package only provides new virtual devices in Node-RED and it's your job to link them together with the real devices you may want to control.
-- a way to create custom conversations with Google. Smart NORA implements the [Google Smart Home](https://developers.google.com/assistant/smarthome/overview) API which comes with predefined device types/traits/commands/responses. Everything that falls outside of this API can't be done with Smart NORA.
+- a way to create custom conversations with Google. Smart NORA implements the [Google Smart Home](https://developers.home.google.com/cloud-to-cloud/get-started) API which comes with predefined device types/traits/commands/responses. Everything that falls outside of this API can't be done with Smart NORA.
 
 ## Setup
 
-[Here's a short guide](./doc/setup/README.md) on how to get started with Smart NORA.
+[Here's a short guide](./doc/setup/README.md) on how to get started with Smart NORA (also on the website: https://smart-nora.eu/guide).
 
 ## Subscription
 
@@ -30,7 +30,7 @@ There are two ways of using the service:
 1. Free. This will limit the devices synced with Google to **5**. There is no way to determine which will be synced if you have more than 5 devices defined in node-red (note that not all nodes are a device).
 2. Subscription based (monthly or yearly recurring payment) integration via Stripe. 
 
-Once you create a subscription, you can cancel/change it at any time from https://smart-nora.eu/my-nora. You will see a *Manage subscription* button that will take you to Stripe Customer Portal where you can cancel, change the plan (monthly vs yearly), change billing information, etc.
+Once you create a subscription, you can cancel/change it at any time from https://smart-nora.eu/my-nora. Open the account menu (your picture, top right) and choose *Manage billing* to go to the Stripe Customer Portal, where you can cancel, change the plan (monthly vs yearly), change billing information, etc.
 
 Canceling a subscription maintains it active until the end of the paid period, it's not immediate. So if you pay for one year and don't want a recurring payment, you can just cancel it and the subscription will remain active for the rest of the year. 
 
@@ -39,6 +39,7 @@ Canceling a subscription maintains it active until the end of the paid period, i
 ## Supported nodes
 
 [Here's a list](./doc/nodes) and documentation on the supported nodes. 
+Every node also comes with an example flow: in the Node-RED editor open the menu, choose *Import* → *Examples* → *node-red-contrib-smartnora*.
 If a device that you want is not on the list, you can [create a new discussion](https://github.com/andrei-tatar/node-red-contrib-smartnora/discussions/new) to discuss it. Contributions are appreciated, especially around the node-red configuration node code (html file) and documentation.
 
 ## Changelog
@@ -51,4 +52,4 @@ You can see all the releases and the changes made over on the [releases page](ht
 
 ## I'm having an issue
 
-For any issues you might encounter, please check the [FAQ section](./doc/faq/README.md), check [the existing issues](https://github.com/andrei-tatar/node-red-contrib-smartnora/issues) or [open a new issue](https://github.com/andrei-tatar/node-red-contrib-smartnora/issues/new/choose) on this repository.
+For any issues you might encounter, please check the [FAQ section](./doc/faq/README.md) (also at https://smart-nora.eu/faq), check [the existing issues](https://github.com/andrei-tatar/node-red-contrib-smartnora/issues) or [open a new issue](https://github.com/andrei-tatar/node-red-contrib-smartnora/issues/new/choose) on this repository.

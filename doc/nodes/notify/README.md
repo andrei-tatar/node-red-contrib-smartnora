@@ -4,7 +4,7 @@ Node used to send web notifications to the subscribed devices. In order to get n
 **Note:** Not all devices/browsers support the [Push API](https://www.w3.org/TR/push-api/) for  web notifications (https://caniuse.com/push-api).
 
 Node attributes:
-- `Tag` - [optional] used to identify a notification. A notification with the same tag will override a previos one.
+- `Tag` - [optional] used to identify a notification. A notification with the same tag will override a previous one.
 - `Title` - title of the notification
 - `Body` - body message of the notification
 - `Icon` - [optional] web link to an image that will be used as the notification icon
@@ -14,7 +14,7 @@ Node attributes:
 - `Label` - the message that will appear on the notification button
 - `Value` - the type and the value of the payload that will be sent when the action button in the notification is clicked
 
-Any of the node attributes can be overriden by the message `payload` properties:
+Any of the node attributes can be overridden by the message `payload` properties:
 - `title` - overrides the title of the notification
 - `body` - overrides the body 
 - `icon` - overrides the icon

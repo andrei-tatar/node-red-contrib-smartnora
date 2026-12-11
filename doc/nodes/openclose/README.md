@@ -6,23 +6,25 @@ Node attributes:
 - [Common](../common.md)
 - `Warn user if already open/closed` - if checked, the assistant will warn if the device is already opened/closed
 - `Type` can be one of the following:
-  - [Closet](https://developers.google.com/assistant/smarthome/guides/closet)
-  - [Awning](https://developers.google.com/assistant/smarthome/guides/awning)
-  - [Curtain](https://developers.google.com/assistant/smarthome/guides/curtain)
-  - [Door](https://developers.google.com/assistant/smarthome/guides/door)
-  - [Drawer](https://developers.google.com/assistant/smarthome/guides/drawer)
-  - [Blinds](https://developers.google.com/assistant/smarthome/guides/blinds)
-  - [Garage](https://developers.google.com/assistant/smarthome/guides/garage)
-  - [Gate](https://developers.google.com/assistant/smarthome/guides/gate)
-  - [Pergola](https://developers.google.com/assistant/smarthome/guides/pergola)
-  - [Shutter](https://developers.google.com/assistant/smarthome/guides/shutter)
-  - [Valve](https://developers.google.com/assistant/smarthome/guides/valve)
-  - [Window](https://developers.google.com/assistant/smarthome/guides/window)
-- `Supported Open/Close directions` - some devices (like blinds) support multiple open/close directions. [Read more](https://developers.google.com/assistant/smarthome/guides/blinds#example-device:-simple-blinds). Leave empty if not of interest.
+  - [Closet](https://developers.home.google.com/cloud-to-cloud/guides/closet)
+  - [Awning](https://developers.home.google.com/cloud-to-cloud/guides/awning)
+  - [Curtain](https://developers.home.google.com/cloud-to-cloud/guides/curtain)
+  - [Door](https://developers.home.google.com/cloud-to-cloud/guides/door)
+  - [Drawer](https://developers.home.google.com/cloud-to-cloud/guides/drawer)
+  - [Blinds](https://developers.home.google.com/cloud-to-cloud/guides/blinds)
+  - [Garage](https://developers.home.google.com/cloud-to-cloud/guides/garage)
+  - [Gate](https://developers.home.google.com/cloud-to-cloud/guides/gate)
+  - [Pergola](https://developers.home.google.com/cloud-to-cloud/guides/pergola)
+  - [Shutter](https://developers.home.google.com/cloud-to-cloud/guides/shutter)
+  - [Valve](https://developers.home.google.com/cloud-to-cloud/guides/valve)
+  - [Window](https://developers.home.google.com/cloud-to-cloud/guides/window)
+- `Supported Open/Close directions` - some devices (like blinds) support multiple open/close directions. [Read more](https://developers.home.google.com/cloud-to-cloud/guides/blinds#example-device:-simple-blinds). Leave empty if not of interest.
 - `Discrete only open/close` - check if the device only supports 2 states (fully opened or fully closed).
+- `Can only handle commands` - check if the device can be opened/closed but can't report its current state
+- `Can only respond to queries (sensor)` - check if the device only reports its state and can't be opened/closed (for example a contact sensor)
 - `Open Payload` - message type and value used when the device is opened
 - `Close Payload` - message type and value used when the device is closed
-- `Support Lock/Unlock` - will add the [lock/unlock trait](https://developers.google.com/assistant/smarthome/traits/lockunlock) to this device, adding the capability to send lock/unlock commands
+- `Support Lock/Unlock` - will add the [lock/unlock trait](https://developers.home.google.com/cloud-to-cloud/traits/lockunlock) to this device, adding the capability to send lock/unlock commands
 
 If `discrete only` checkbox is checked, the input/output payload will be an object that follow the payload defined in the attributes.
 

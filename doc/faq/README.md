@@ -14,7 +14,7 @@ Answers to the things people run into most. New here? Start with the [setup guid
 
 ## Some devices show no status in the Google Home app and only work by voice
 
-The controls the Google Home app shows for each device type are designed by Google, and we can't change them. Google publishes [which device types have touch controls](https://developers.google.com/assistant/smarthome/develop/touch-controls).
+The controls the Google Home app shows for each device type are designed by Google, and we can't change them. Google publishes [which device types have touch controls](https://developers.home.google.com/cloud-to-cloud/features/touch-controls).
 
 Devices with two-factor (secondary verification) enabled can't be controlled from the app's touch controls at all, only by voice. You can always control every device from the [Smart NORA dashboard](https://smart-nora.eu/my-nora).
 
@@ -42,7 +42,7 @@ This happens when your account has no devices yet. Add at least one Smart NORA n
 
 With local execution, Google speakers and displays on your network send commands straight to Node-RED, without going through the cloud. It's faster, and keeps working when the internet connection is slow.
 
-It needs a [compatible Google device](https://developers.google.com/assistant/smarthome/concepts/local#supported-devices) on the same network as Node-RED, and **Local execution support** turned on in the Smart NORA configuration node (it's on by default). The Google device loads a small app that looks for Smart NORA on your network and sends commands to it. These ports must be reachable between them:
+It needs a [compatible Google device](https://developers.home.google.com/local-home/overview#supported-devices) on the same network as Node-RED, and **Local execution support** turned on in the Smart NORA configuration node (it's on by default). The Google device loads a small app that looks for Smart NORA on your network and sends commands to it. These ports must be reachable between them:
 
 - **6988** (UDP) — discovery broadcast from the Google device
 - **6989** (UDP) — Node-RED's reply to the discovery

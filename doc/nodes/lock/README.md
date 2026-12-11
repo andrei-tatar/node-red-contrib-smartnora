@@ -1,6 +1,6 @@
 ## Lock
 
-Represents a [Google Home Garage lock](https://developers.google.com/assistant/smarthome/guides/lock) device.
+Represents a [Google Home Lock](https://developers.home.google.com/cloud-to-cloud/guides/lock) device.
 
 Node attributes:
 - [Common](../common.md)

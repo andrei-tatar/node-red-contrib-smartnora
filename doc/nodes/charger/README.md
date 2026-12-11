@@ -1,6 +1,6 @@
 ## Charger
 
-Represents a [Google Home Charger](https://developers.google.com/assistant/smarthome/guides/charger) device.
+Represents a [Google Home Charger](https://developers.home.google.com/cloud-to-cloud/guides/charger) device.
 
 Node attributes:
 - [Common](../common.md)
